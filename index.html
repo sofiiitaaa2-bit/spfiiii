@@ -1,18 +1,792 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>El Souvenir | Landing interactiva</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#1b0c08;font-family:Georgia,serif}.landing{position:relative;width:min(100%,1190.55px);margin:auto;aspect-ratio:1190.55 / 4036.47;background:url('fondo.jpg') top center / 100% 100% no-repeat;box-shadow:0 0 45px #0008}.hotspot{position:absolute;display:block;cursor:pointer;background:transparent;border:0;z-index:3}.hotspot:focus-visible,.action:focus-visible{outline:3px solid #e9c17d;outline-offset:2px}.target{position:absolute;width:1px;height:1px;scroll-margin-top:12px}.video{position:absolute;left:28.3%;top:34.2%;width:43.3%;height:6.2%;object-fit:contain;background:#090605;z-index:2;box-shadow:0 3px 15px #0008}.field{position:absolute;z-index:3;background:transparent;border:0;outline:none;color:#f5dfb7;font:clamp(10px,1.15vw,16px) Georgia,serif;padding:0 1%;border-radius:12px}.field::placeholder{color:transparent}.field:focus{background:#22120c55;outline:1px solid #e9c17d}.name{left:61%;top:85.1%;width:33%;height:1.45%}.email{left:61%;top:87.55%;width:33%;height:1.45%}.message{left:61%;top:90.05%;width:33%;height:5.0%;resize:none;padding-top:1%}.action{position:absolute;left:77%;top:95.1%;width:16%;height:1.5%;z-index:4;background:transparent;border:0;cursor:pointer}.status{position:absolute;left:56%;top:97%;width:39%;color:#f8dfac;font:clamp(10px,1.1vw,15px) Georgia,serif;text-align:right;z-index:5}.access{position:absolute;left:-10000px}.info{max-width:1190px;margin:0 auto;padding:15px;color:#e8d3b3;font:14px system-ui,sans-serif;text-align:center}.info a{color:#f3ce8e}@media(max-width:650px){.field{font-size:9px}.status{font-size:9px}}
-</style></head><body><main class="landing" aria-label="El Souvenir, landing interactiva">
-<a class="hotspot" href="#inicio" aria-label="Volver al inicio" style="left:7%;top:.3%;width:8%;height:1.5%"></a>
-<a class="hotspot" href="#historia" aria-label="Ir a La historia" style="left:25%;top:.3%;width:12%;height:1.5%"></a>
-<a class="hotspot" href="#teaser" aria-label="Ir al teaser" style="left:39%;top:.3%;width:9%;height:1.5%"></a>
-<a class="hotspot" href="#proyecto" aria-label="Ir a El proyecto" style="left:51%;top:.3%;width:14%;height:1.5%"></a>
-<a class="hotspot" href="#equipo" aria-label="Ir a El equipo" style="left:69%;top:.3%;width:12%;height:1.5%"></a>
-<a class="hotspot" href="#colabora" aria-label="Ir a Colaborá" style="left:85%;top:.3%;width:11%;height:1.5%"></a>
-<a class="hotspot" href="#historia" aria-label="Descubrí la historia" style="left:64%;top:13.1%;width:24%;height:1.6%"></a>
-<a class="hotspot" href="#colabora" aria-label="Apoyá el proyecto" style="left:37%;top:79.2%;width:27%;height:1.5%"></a>
-<span id="inicio" class="target" style="top:0"></span><span id="historia" class="target" style="top:18%"></span><span id="teaser" class="target" style="top:32%"></span><span id="proyecto" class="target" style="top:54%"></span><span id="equipo" class="target" style="top:64%"></span><span id="colabora" class="target" style="top:83%"></span>
-<video id="video" class="video" controls playsinline preload="metadata" aria-label="Teaser de El Souvenir"><source src="teaser.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
-<form id="contacto" novalidate><label class="access" for="nombre">Nombre completo</label><input id="nombre" class="field name" name="nombre" required autocomplete="name" placeholder="Nombre completo"><label class="access" for="correo">Correo electrónico</label><input id="correo" class="field email" name="correo" type="email" required autocomplete="email" placeholder="Correo electrónico"><label class="access" for="mensaje">Mensaje opcional</label><textarea id="mensaje" class="field message" name="mensaje" placeholder="Mensaje opcional"></textarea><button class="action" type="submit" aria-label="Enviar propuesta"></button><div id="estado" class="status" role="status"></div></form>
-</main><p class="info">Versión interactiva de El Souvenir. El formulario abre tu aplicación de correo con la propuesta preparada; para recibir respuestas automáticamente hay que configurar un destinatario o un servicio de formularios.</p><script>
-const form=document.getElementById('contacto'),status=document.getElementById('estado');
-form.addEventListener('submit',e=>{e.preventDefault();const nombre=form.nombre.value.trim(),correo=form.correo.value.trim(),mensaje=form.mensaje.value.trim();if(!nombre||!correo||!/^\S+@\S+\.\S+$/.test(correo)){status.textContent='Completá tu nombre y un correo válido.';return;}const subject=encodeURIComponent('Propuesta de colaboración — El Souvenir');const body=encodeURIComponent('Nombre completo: '+nombre+'\nCorreo electrónico: '+correo+'\n\nMensaje:\n'+(mensaje||'(Sin mensaje)'));const recipient='';status.textContent='Se abrirá tu correo con la propuesta lista. Elegí el destinatario para enviarla.';window.location.href='mailto:'+recipient+'?subject='+subject+'&body='+body;});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama interactivo</title>
+<meta name="claude:search" content="App de estudio interactiva para el final de Panorama histórico y social del diseño. Todo arranca cerrado y se abre tocando: unidades en acordeones, años de la línea de tiempo, fichas de personas importantes, ejes para relacionar, textos y preguntas tipo final con pistas que se revelan de a una. Funciona como tarjetas de estudio o flashcards en cuatro colores, uno por unidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study app: tap to open, calm, one thing at a time
+   IDEA a box of study cards from a design-history course, one primary colour per unit
+   PICTURE the home grid of big coloured tiles; each view is a deck of tappable cards
+   COLOUR white ground, black ink; red U1, blue U2, yellow U3, magenta U4
+   TYPE Jost (geometric) for titles + Inter for text
+   LAYOUT sticky tab row; home tile grid; views as one column of cards, two columns on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#151515,#ececec);--mut:light-dark(#5d5d63,#a4a4ab);--line:light-dark(#e3e3e6,#2c2c31);--panel:light-dark(#f4f4f6,#1c1c20);
+--u1:#d93a26;--u2:#1d5bd8;--u3:#f2b705;--u4:#c4167c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800}
+p{margin:0 0 10px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:4px 0}
+button{font:inherit;color:inherit}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.mut{color:var(--mut)}
+/* tabs */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:inherit;font-weight:600;font-size:15px;padding:9px 13px;border-radius:999px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--u2);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.vhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.vhead p{margin:6px 0 0;max-width:62ch}
+/* home tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:16px;text-decoration:none;color:#fff;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{font:800 clamp(22px,2.6vw,28px)/1.05 Jost,sans-serif}
+.tile span{font-size:14px;line-height:1.35}
+.tile.y{color:#151515}
+.tile.k{background:var(--panel);color:var(--ink);border-top:6px solid var(--ink)}
+.tile.big{grid-column:span 2;min-height:180px}
+@media(max-width:820px){.tile.big{grid-column:span 2;min-height:110px}.tile{min-height:130px}}
+/* accordions */
+details.acc{border-top:2px solid var(--line);}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 4px;font:700 19px/1.25 Jost,sans-serif;min-height:52px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";margin-left:auto;flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--panel);font:700 20px Inter,sans-serif}
+details.acc[open]>summary::after{content:"–";background:var(--ink);color:var(--bg)}
+details.acc>div{padding:0 4px 14px}
+.lead{font-size:18px;font-weight:600;max-width:70ch;padding:16px 18px;border-left:8px solid;background:var(--panel);margin:0 0 14px}
+.uhead{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.ubadge{flex:none;width:56px;height:56px;display:grid;place-items:center;font:800 28px Jost,sans-serif;color:#fff}
+.reveal{margin-top:14px;width:100%;text-align:left;border:2px dashed var(--ink);background:none;padding:14px 16px;cursor:pointer;font-weight:700;min-height:52px}
+.reveal[aria-expanded=true]{border-style:solid}
+.revealbody{padding:12px 16px;background:var(--panel)}
+/* chips & filters */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{color:inherit;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);border-radius:999px;cursor:pointer;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);width:min(100%,320px)}
+/* timeline */
+.years{display:flex;flex-wrap:wrap;gap:8px}
+.yb{min-height:46px;padding:0 14px;border:0;border-bottom:5px solid;background:var(--panel);cursor:pointer;font:800 17px Jost,sans-serif;white-space:nowrap}
+.yb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ydet{position:sticky;top:62px;z-index:2;margin-bottom:16px;padding:18px;border-left:10px solid;background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.ydet h3{font-size:clamp(30px,5vw,44px)}
+.ydet p{font-size:17px;margin:8px 0 12px}
+.ynav{display:flex;gap:8px;flex-wrap:wrap}
+.ynav button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:700}
+.era{font:700 15px Inter,sans-serif;color:var(--mut);margin:18px 0 8px}
+/* people */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.card{border:0;border-top:6px solid;background:var(--panel);padding:14px 16px;text-align:left;cursor:pointer;width:100%;display:block;min-height:96px}
+.card h3{font-size:19px}
+.card .wh{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.card .more{display:none;margin-top:10px;font-size:15px;line-height:1.5}
+.card .more b{display:block;font-size:13px;margin-top:6px}
+.card[aria-expanded=true] .more{display:block}
+.card .hint{display:block;font-size:13px;font-weight:700;margin-top:8px}
+.card[aria-expanded=true] .hint{display:none}
+/* axes */
+.chain{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;padding-left:10px}
+.st{display:flex;gap:12px;align-items:flex-start;position:relative;padding:6px 0 6px 18px;border-left:4px solid var(--line)}
+.st::before{content:"";position:absolute;left:-12px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.st small{display:block;font-size:13px;color:var(--mut)}
+/* questions */
+.qcard{border:2px solid var(--ink);padding:16px 18px;margin-bottom:14px}
+.qcard h3{font-size:21px;margin-bottom:10px}
+.step{border-top:1px solid var(--line);padding:10px 0}
+.step b{display:block;font:700 14px Inter,sans-serif;color:var(--mut)}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qbtns button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:700}
+.qbtns button.pri{background:var(--ink);color:var(--bg)}
+.know{font-size:14px;color:var(--mut);margin-left:auto;align-self:center}
+/* tips */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.how div{background:var(--panel);padding:16px;border-top:6px solid}
+.how b{font:800 20px Jost,sans-serif;display:block;margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<nav id="tabs" aria-label="Secciones">
+<a href="#inicio">Inicio</a><a href="#u1">Unidad 1</a><a href="#u2">Unidad 2</a><a href="#u3">Unidad 3</a><a href="#u4">Unidad 4</a><a href="#tiempo">Línea de tiempo</a><a href="#personas">Gente</a><a href="#ejes">Relaciones</a><a href="#textos">Textos</a><a href="#preguntas">Preguntas</a><a href="#consejos">Consejos</a>
+</nav>
+
+<main>
+<section class="view band" id="v-inicio"><div class="wrap">
+<h1>Panorama histórico y social del diseño</h1>
+<p class="mut" style="font-size:17px;margin-top:10px;max-width:60ch">Todo empieza cerrado: tocá una tarjeta para abrirla. Empezá por una unidad o andá directo a la gente, los años o las preguntas.</p>
+<div class="tiles">
+<a class="tile" href="#u1" style="background:var(--u1)"><b>Unidad 1</b><span>Renacimiento, era de la máquina, esplendor burgués</span></a>
+<a class="tile" href="#u2" style="background:var(--u2)"><b>Unidad 2</b><span>Funcionalismo, vanguardias, Bauhaus, masas</span></a>
+<a class="tile y" href="#u3" style="background:var(--u3)"><b>Unidad 3</b><span>Diseño moderno, consumo y diseño argentino</span></a>
+<a class="tile" href="#u4" style="background:var(--u4)"><b>Unidad 4</b><span>Posmodernidad, espectáculo, Argentina hoy</span></a>
+<a class="tile k big" href="#tiempo"><b>Línea de tiempo</b><span>Tocá un año y mirá qué pasó</span></a>
+<a class="tile k big" href="#personas"><b>Gente importante</b><span>Quién fue, qué hizo, dónde y por qué importa</span></a>
+<a class="tile k" href="#ejes"><b>Relaciones</b><span>9 ejes que unen las unidades</span></a>
+<a class="tile k" href="#textos"><b>Textos</b><span>Cada texto y con qué cruzarlo</span></a>
+<a class="tile k" href="#preguntas"><b>Preguntas</b><span>Simulacro con pistas</span></a>
+<a class="tile k" href="#consejos"><b>Consejos</b><span>Cómo escribir y errores de los apuntes</span></a>
+</div>
+</div></section>
+
+<section class="view band" id="v-unit"><div class="wrap" id="unitview"></div></section>
+
+<section class="view band" id="v-tiempo"><div class="wrap">
+<div class="vhead"><div><h2>Línea de tiempo</h2><p class="mut">Tocá un año. Con las flechas pasás al anterior o al siguiente.</p></div></div>
+<div class="bar" id="tf"></div>
+<div class="ydet" id="ydet"></div>
+<div id="years"></div>
+</div></section>
+
+<section class="view band" id="v-personas"><div class="wrap">
+<div class="vhead"><div><h2>Gente importante</h2><p class="mut">Tocá una tarjeta para ver qué hizo y por qué importa. Antes de abrirla, intentá acordarte vos.</p></div><input type="search" id="psearch" placeholder="Buscar a alguien" aria-label="Buscar persona"></div>
+<div class="bar" id="pf"></div>
+<p class="mut" id="pcount" style="font-size:14px"></p>
+<div class="grid" id="pgrid"></div>
+</div></section>
+
+<section class="view band" id="v-ejes"><div class="wrap">
+<div class="vhead"><div><h2>Relaciones entre unidades</h2><p class="mut">Cada eje cruza las cuatro unidades. Tocalo para ver la cadena de ejemplos en orden; el color del punto marca la unidad.</p></div></div>
+<div id="axes"></div>
+</div></section>
+
+<section class="view band" id="v-textos"><div class="wrap">
+<div class="vhead"><div><h2>Textos</h2><p class="mut">Tocá cada texto para ver la idea clave y con qué cruzarlo.</p></div><input type="search" id="tsearch" placeholder="Buscar texto o tema" aria-label="Buscar texto"></div>
+<div id="tlist"></div>
+</div></section>
+
+<section class="view band" id="v-preguntas"><div class="wrap">
+<div class="vhead"><div><h2>Preguntas tipo final</h2><p class="mut">Pensá tu respuesta y después pedí pistas de a una: contexto, textos, relación y cierre.</p></div><div class="qbtns"><button id="qall">Mostrar todo</button><button id="qnone">Ocultar todo</button></div></div>
+<div id="qlist"></div>
+</div></section>
+
+<section class="view band" id="v-consejos"><div class="wrap">
+<h2 style="margin-bottom:16px">Cómo escribir una respuesta que relacione</h2>
+<div class="how">
+<div style="border-color:var(--u1)"><b>1. Situá</b>Época, lugar y contexto social, político y económico, en dos o tres líneas.</div>
+<div style="border-color:var(--u2)"><b>2. Respondé con el diseño</b>Qué movimiento, escuela u objeto responde a ese contexto, y cómo. Un ejemplo concreto vale más que tres generalidades.</div>
+<div style="border-color:var(--u3)"><b>3. Citá</b>Autor y texto: “Loos, en <i>Ornamento y delito</i>, sostiene que...”. Usá los conceptos con su nombre.</div>
+<div style="border-color:var(--u4)"><b>4. Conectá y cerrá</b>Uní con otra unidad con un conector (“retoma”, “se opone a”, “a diferencia de”) y volvé a la pregunta.</div>
+</div>
+<details class="acc" style="margin-top:22px"><summary>Conectores útiles</summary><div><ul><li>“Esto retoma la idea de... que ya aparecía en...”</li><li>“En oposición a...”</li><li>“La misma tensión reaparece en...”</li><li>“Mientras que en Europa..., en la Argentina...”</li><li>“Lo que en la Bauhaus era utopía social, en el styling se vuelve estrategia de venta.”</li></ul></div></details>
+<details class="acc"><summary>Errores que hay en los apuntes (no los copies)</summary><div><ul>
+<li>América es 1492, no “1942”.</li>
+<li>El Muro de Berlín cae en 1989, no en “1939”; la URSS se disuelve en 1991.</li>
+<li>La Belle Époque va de 1880 a 1914; no es “1914–1918”.</li>
+<li>El rococó es el estilo Luis XV, no “Luis XVI”.</li>
+<li>En el resumen de Studocu, “egocentrismo, libertad, amor y muerte” son temas del <b>romanticismo</b>, no del Renacimiento.</li>
+<li>Bergson era filósofo, no psicoanalista.</li>
+</ul></div></details>
+</div></section>
+</main>
+
+<div id="unitsrc" hidden>
+<div class="unit" id="u1" style="border-color:var(--u1)">
+<h2>Unidad 1. Los inicios de la modernidad</h2>
+<p class="big">Del Renacimiento a la Belle Époque nace la <b>idea de proyecto</b> (pensar y planificar antes de hacer), la burguesía se vuelve la clase que define el gusto y la máquina separa el diseño de la fabricación.</p>
+<div class="cols">
+<div>
+<h3>Renacimiento y Humanismo (s. XIV–XVI)</h3>
+<ul>
+<li>Paso gradual de la Edad Media a la Edad Moderna: cambio de mentalidad. De lo <b>teocéntrico</b> a lo <b>antropocéntrico</b>.</li>
+<li>Contexto: crisis de la cristiandad medieval, auge de ciudades-estado italianas (Florencia, Venecia, Milán), nueva <b>burguesía</b> mercantil, caída de Constantinopla (1453), imprenta, llegada a América (1492).</li>
+<li><b>Humanismo</b> (Petrarca, Erasmo, Pico della Mirandola): razón, dignidad y creatividad humana; vuelta a los clásicos grecolatinos (Platón, Aristóteles, Vitruvio, Euclides). <b>Individualismo</b>: el artista firma, el “genio” (Leonardo, Miguel Ángel).</li>
+<li><b>Hauser</b> (1.1.1): el Renacimiento es movimiento esencialmente italiano porque allí la burguesía estaba más desarrollada y el feudalismo menos; intensifica el capitalismo. Racional = bello y eficaz. El arte gótico suma partes; el renacentista muestra un todo autónomo.</li>
+<li><b>Brunelleschi</b>, cúpula de Santa María del Fiore: lo nuevo es el <b>cálculo previo</b> exacto; separa proyecto y ejecución, del arte empírico medieval al arte como ciencia. El arquitecto pasa a ser intelectual. Es el origen de la idea de proyecto.</li>
+<li>Perspectiva con un punto de fuga (Alberti), divina proporción (Pacioli), Copérnico.</li>
+<li>Etapas: <b>Quattrocento</b> (Florencia, s. XV), <b>Cinquecento</b> (Roma, s. XVI: Leonardo científico, Miguel Ángel monumental, Rafael idealiza, según <b>Gombrich</b>, 1.1.6) y <b>Manierismo</b> (subjetivo, desequilibrado).</li>
+<li>Mecenazgo (Médici, papas): el arte como herramienta de prestigio y legitimación política.</li>
+</ul>
+<h3>Imprenta y diseño gráfico renacentista</h3>
+<ul>
+<li>Antes: copistas (monjes) y <b>xilografía</b> (bloque de madera tallado, único, no reutilizable).</li>
+<li><b>Gutenberg</b>: tipos móviles metálicos reutilizables, tinta oleosa, prensa de tornillo (inspirada en prensas agrícolas), papel. Biblia de 42 líneas (c. 1455). Es la primera producción en serie: copias idénticas, uniformidad, menor costo.</li>
+<li>Impacto: multiplica ideas, alfabetización, estandariza el conocimiento, unifica idiomas, debate y libre interpretación de la Biblia (Reforma). Los copistas la rechazaron al principio.</li>
+<li>Incunables (antes de 1500): imitan el manuscrito, sin portada.</li>
+<li><b>Jenson</b>: romana muy legible. <b>Manuzio</b> (Aldus): imprenta Aldina, formato octavo (libro portátil), itálica (con Griffo), marca del delfín y el ancla (identidad visual temprana). <b>Ratdolt</b>: primera portada impresa. <b>Tory</b>: acento, apóstrofo y cedilla; <i>Champ Fleury</i>; letras proporcionadas al cuerpo. <b>Garamond</b>: fundición independiente, separa diseño de tipos y producción de libros.</li>
+<li>Imagen: xilografía (texto e imagen juntos) → <b>calcografía</b> en cobre (más detalle y grises, pero imagen y texto por separado, tiradas cortas). Ilustraciones científicas (Vesalio).</li>
+</ul>
+</div>
+<div>
+<h3>Barroco, Rococó, Ilustración, Neoclasicismo</h3>
+<ul>
+<li>s. XVII: siglo de crisis. <b>Absolutismo</b> (el rey sin límites). <b>Barroco</b>: expresión de la Contrarreforma y propaganda de la monarquía; lujo, curvas, exceso ornamental. Hay un barroco cortesano-católico y uno burgués-protestante.</li>
+<li>Nace la imagen como estímulo de compra, la publicidad, panfletos, carteles y diarios: la burguesía reclama ser informada.</li>
+<li><b>Rococó</b> (s. XVIII, Francia, estilo Luis XV): culminación del barroco, refinado, íntimo, colores pastel, asimétrico, sin contenido social.</li>
+<li><b>Ilustración</b> (s. XVIII): razón, fe en el progreso; Rousseau, Voltaire, Montesquieu; la <b>Enciclopedia</b> (Diderot y D'Alembert) junta saberes, artes y oficios con imágenes. Caricatura como protesta. <b>Mercantilismo</b>.</li>
+<li><b>Neoclasicismo</b>: reacción contra el recargamiento del rococó, imita lo grecolatino, reglas, pureza.</li>
+<li><b>Revolución Francesa</b> (1789): la burguesía toma el poder político. Igualdad, libertad, fraternidad.</li>
+<li>Vida cotidiana: la casa campesina mezcla todo en un ambiente; la higiene pasa de apariencia (manos y cara) a intimidad (ropa interior, baño, bañera; duchas en el s. XIX).</li>
+</ul>
+<h3>La era de la máquina (s. XVIII–XIX)</h3>
+<ul>
+<li><b>Revolución Industrial</b> en Inglaterra: antes, revolución agrícola y cercamientos (<i>enclosures</i>) que expulsan campesinos a la ciudad. Algodón (40–50 % de las exportaciones británicas), vapor, carbón, hierro, ferrocarril. Gran Bretaña, “taller del mundo” (Hobsbawm, 1.2.2).</li>
+<li>Del taller familiar a la fábrica; nace el <b>proletariado</b>: jornadas de 14–16 h, trabajo infantil, Manchester.</li>
+<li><b>Huxley</b>, “El tiempo y la máquina” (1.2.1): el tiempo deja de seguir a la naturaleza (sol, estaciones) y pasa a ser mecánico, medido en minutos. “Broadway y Piccadilly son nuestra vía láctea”: la luz artificial de la ciudad reemplaza al cosmos.</li>
+<li>1.2.3: el <b>diseño se separa de la fabricación</b>. La producción en serie abarata, pero acumula ornamento para mostrar estatus. Pugin critica disfrazar los objetos; Ruskin y Morris condenan la industria por su costo humano.</li>
+<li>1.2.4: <b>particularismo estético vs utilitarismo</b>. <b>Semper</b> propone aceptar la industria: el diseño surge de idea, materiales, técnica y contexto social (antecedente del funcionalismo). <b>Exposición Universal de 1851</b> (Londres): el “sistema americano”, piezas intercambiables (Colt, Goodyear). <b>Taylor</b>: organización científica del trabajo. Sullivan: “la forma sigue a la función”; Wright.</li>
+</ul>
+</div>
+</div>
+<div class="cols">
+<div>
+<h3>Arts and Crafts (segunda mitad del s. XIX)</h3>
+<ul>
+<li>Reacción contra la industrialización, que quitó al obrero el orgullo del oficio y degradó la calidad.</li>
+<li><b>Ruskin</b>: arte y trabajo unidos al servicio de la sociedad; admira el gótico; mejoras sociales.</li>
+<li><b>William Morris</b>: enemigo de la máquina, objetos bellos, útiles y hechos a mano; Morris &amp; Co. (1861), <b>Kelmscott Press</b> (1891, Chaucer 1896). Contradicción: sus productos eran caros y solo los compraban los ricos. Aun así revalorizó la forma e influyó en lo que vino.</li>
+</ul>
+<h3>Era victoriana (1837–1901)</h3>
+<ul>
+<li>Sin estilo propio: mezcla de estilos pasados (historicismo, neogótico) y ornamento excesivo.</li>
+<li><b>Litografía</b> (dibujo sobre piedra; agua y aceite no se mezclan) y <b>cromolitografía</b> (color, gran detalle). Louis Prang (tarjetas de Navidad), Owen Jones (<i>Gramática del ornamento</i>, 1856), carteles de circo y teatro, libros ilustrados para niños, revistas, “novelas de níquel”.</li>
+</ul>
+</div>
+<div>
+<h3>El esplendor de la burguesía y el Art Nouveau (1880–1914)</h3>
+<ul>
+<li><b>Belle Époque</b>: la burguesía con poder político y económico define el gusto. Pasear = mostrar. Electricidad pública y fotografía (crisis del arte que imita la realidad). Positivismo; Darwin, Marx, Freud. Cultura de la diversión: cine, cabarets, parques.</li>
+<li><b>Ornamento</b> con tres funciones: estética, decorativa y símbolo de estatus (“más ornamento, más poder”). Con la llegada de lo japonés, el ornamento se integra al objeto en vez de pegarse después.</li>
+<li>Arte burgués (Hobsbawm, 1.3.1): realismo (Courbet), naturalismo (Zola), impresionismo (Monet), postimpresionismo (Van Gogh, Cézanne), simbolismo. El cartel, arte para las masas.</li>
+<li><b>Art Nouveau</b>, el “primer estilo moderno”: no imita estilos pasados; línea curva, naturaleza, mujer, influencia japonesa; se mete en toda la vida cotidiana. Nombres: tienda de Bing (1895), Jugendstil, Secesión, Liberty, Modern Style. Mucha, Guimard, Horta, Gaudí, Mackintosh. Contradicción entre elitismo y populismo.</li>
+<li><b>Secesión vienesa</b> (Klimt, Hoffmann, Moser): más geométrica, palo seco, revista <i>Ver Sacrum</i>.</li>
+<li>Cartel: plano-cilíndrica (1814) + litografía. <b>Chéret</b>, “padre del cartel moderno” (las “chéretas”), Toulouse-Lautrec. En Francia el cartel es sensual; en Inglaterra, sobrio. La calle comercial y la vidriera: comprar como ritual social. Nuevas familias tipográficas: egipcias, grotescas.</li>
+<li>Segunda Revolución Industrial: electricidad y petróleo; teléfono, radio, cine, automóvil.</li>
+</ul>
+</div>
+</div>
+<div class="key"><strong>La idea que une la unidad:</strong> la modernidad empieza cuando se piensa antes de hacer (Brunelleschi, Gutenberg) y se acelera cuando la máquina produce en serie. La pregunta que queda abierta para la Unidad 2 es qué hacer con el ornamento y con el arte frente a la industria.</div>
+</div>
+
+<div class="unit" id="u2" style="border-color:var(--u2)">
+<h2>Unidad 2. Funcionalismo, vanguardias y masas</h2>
+<p class="big">Entre 1900 y 1945 el diseño moderno se define: rompe con el ornamento y el pasado burgués, se une a la industria (Werkbund, Bauhaus, Vkhutemas) y después se masifica (styling, Art Déco, propaganda).</p>
+<div class="cols">
+<div>
+<h3>El funcionalismo</h3>
+<ul>
+<li>Prioriza la función sobre la forma; el ornamento es pérdida de tiempo y recursos. Sistematización, estandarización, producción racional.</li>
+<li><b>Loos, “Ornamento y delito”</b> (2.1.1, 1908): el tatuaje es ornamento en la piel; el hombre moderno tatuado es un criminal. El estilo de nuestra época es no producir ornamento. El ornamento retrasa la evolución cultural (campesinos en el siglo XII, gente culta de la ciudad en el XX), es trabajo y salud desperdiciados, y el artesano cobra menos por más horas. Propone objetos más baratos y de vida útil acorde al uso. La falta de ornamento es signo de fuerza espiritual.</li>
+<li><b>Loos, “De un pobre hombre rico”</b> (2.1.6): el rico que llena su casa de arte de un arquitecto termina preso de la armonía: no puede agregar ni cambiar nada. Crítica al arte como estatus (Art Nouveau, “obra de arte total”).</li>
+<li>2.1.2, “La época del funcionalismo”: el problema urbano obliga a planificar la ciudad. Cinco principios: planificación urbana primero, economía de suelo y construcción (vivienda), racionalidad de las formas, tecnología industrial y prefabricación, arquitectura como factor de progreso social y educación democrática. Le Corbusier (espacio continuo, de lo urbano al objeto), Gropius, Mies (racionalismo como utopía, la obra como absoluto), Breuer (mueble de tubo de acero = pequeña arquitectura), Wright (arquitectura orgánica, crece desde adentro, Casa de la Cascada).</li>
+<li>Crisis del racionalismo: Wachsmann (el “átomo constructivo” anula la intención del autor), Fuller.</li>
+<li>Bauhaus (arte al servicio de la sociedad) frente a la École de Paris (Picasso, Chagall, Modigliani: libertad individual).</li>
+</ul>
+<h3>Alemania: Werkbund y Behrens</h3>
+<ul>
+<li>Alemania, gran potencia eléctrica, une universidad e industria (2.1.4).</li>
+<li><b>Muthesius</b> vuelve de Inglaterra convencido del funcionalismo → <b>Deutscher Werkbund</b> (1907): arte, industria, oficios y comercio para la calidad del producto alemán.</li>
+<li><b>Debate de 1914</b> (2.1.5): <b>Muthesius</b> (con Behrens), “creación condicionada”: <b>tipificación</b> (reducir a formas fundamentales), arte para la nación y la exportación, calidad = utilidad y duración. <b>Van de Velde</b> (con Endell), “creación libre”: la tipificación limita al artista, el arte es para pocos.</li>
+<li>Tipificación, estandarización e intercambiabilidad: claves de la competitividad alemana.</li>
+<li><b>Peter Behrens</b> en AEG (1907): primer diseñador industrial; identidad corporativa completa (logo, tipografía, unos 120 productos, fábrica de turbinas de 1908). Nueva Objetividad, palo seco, retícula. Maestro de Gropius, Mies y Le Corbusier.</li>
+<li><b>Plakatstil</b> (Lucian Bernhard): cartel sintético, solo producto + marca.</li>
+<li><b>Ford</b> (Modelo T, 1908): cadena de montaje, utilidad antes que belleza, auto para todos; duplica salarios (producción y consumo de masas).</li>
+</ul>
+</div>
+<div>
+<h3>Las vanguardias</h3>
+<ul>
+<li>Ruptura con el siglo XIX y con el gusto burgués (2.2.5): el arte deja de imitar la realidad. Influencia del arte africano, la pintura ingenua y el dibujo infantil.</li>
+<li><b>Cubismo</b> (1907–1914, Picasso, Braque, Gris): rompe la perspectiva renacentista, el último estatuto del Renacimiento. Primera vanguardia.</li>
+<li><b>Futurismo</b> (Italia): velocidad, máquina, guerra, rechazo del pasado.</li>
+<li><b>Expresionismo</b> (Alemania): angustia, crisis interior. <b>Kandinsky</b>: color y forma con efecto psicológico.</li>
+<li><b>Dadá</b> (1916, Tzara, Duchamp): antiarte, protesta contra la guerra.</li>
+<li><b>Surrealismo</b> (años 20, Breton, Dalí): sueño, inconsciente.</li>
+<li><b>Suprematismo</b> (Malevich, 1913) y <b>Constructivismo</b> (Tatlin, Rodchenko): el arte como técnica al servicio de la revolución; geometría, materiales industriales.</li>
+<li><b>Neoplasticismo / De Stijl</b> (1917, Mondrian, van Doesburg): recta, primarios, universalidad, cortar con la historia.</li>
+<li>Klee: el arte como educación estética. Léger: la máquina como motivo.</li>
+<li>2.2.6: medios de masas: huecograbado, cine (Eisenstein, Chaplin), radio, disco, fotografía.</li>
+</ul>
+<h3>Bauhaus (1919–1933)</h3>
+<ul>
+<li><b>Programa de Gropius</b> (2.2.1): “todos nosotros, arquitectos, escultores, pintores, tenemos que volver al artesanado”. Unir todas las artes bajo la arquitectura; taller y comunidad de trabajo; aprender haciendo (aprendiz, oficial, joven maestro).</li>
+<li>Dos objetivos: síntesis estética (todas las artes en la arquitectura) y síntesis social (diseño para todas las clases, no solo la élite).</li>
+<li>Etapas: <b>Weimar 1919–23</b> (curso preliminar, maestro artista + maestro artesano, piezas únicas); <b>Dessau 1923–28</b> (“arte y técnica, una nueva unidad”: producción en serie, tipificación, Breuer y el tubo de acero); <b>1928–33</b> (Hannes Meyer: necesidades del pueblo, vivienda barata; Mies desde 1930; cierre por el nazismo en 1933).</li>
+<li>Impone el diseño gráfico como disciplina (2.2.4): Moholy-Nagy (constructivismo, fotografía, fotomontaje, tipografía), visitas de van Doesburg (De Stijl), Gunta Stölzl en textil.</li>
+<li>Diáspora: Moholy-Nagy (New Bauhaus de Chicago), Albers (Black Mountain, Yale), Gropius y Breuer (Harvard), Mies (IIT). Así la Bauhaus llega a América.</li>
+</ul>
+<h3>Vkhutemas (Moscú, 1920)</h3>
+<ul>
+<li>Escuela de la Rusia revolucionaria, más grande pero menos conocida que la Bauhaus. Formar artistas para la industria: curso básico + facultades (madera y metal con Tatlin, Rodchenko y Lavinski). Objetos plegables, multifuncionales y estandarizados para una sociedad de carencias. El Lissitzky es el puente con la Bauhaus. La cierra Stalin, que impone el realismo académico (hacia 1930–32).</li>
+</ul>
+</div>
+</div>
+<div class="cols">
+<div>
+<h3>La tendencia de masas: entreguerras</h3>
+<ul>
+<li>Contexto (2.3.1): EE. UU., primer acreedor del mundo; “años locos”; <b>crack de 1929</b> y Gran Depresión; respuestas: capitalismo ortodoxo frente a Keynes y el <b>New Deal</b> (Roosevelt, intervención estatal); ascenso del nazifascismo.</li>
+<li>Taylorismo + fordismo: precios bajos y mercado interno en expansión.</li>
+<li><b>Styling</b> (2.3.2): Sloan en General Motors (1923) hace lo contrario que Ford: más precio y más variedad formal; Chevrolet 1926, sección “Art and Color” (1927), cambio de modelo anual. Tras 1929, renovar la apariencia (carcasas, aerodinámica, brillo) para vender sin cambiar la estructura; Raymond Loewy. Defensores: más consumo. Críticos: consumismo y obsolescencia programada.</li>
+<li><b>Art Déco</b> (2.3.3, desde 1925): último movimiento artesanal ornamentista, reacción al Art Nouveau; geometría, cromo, acero, vidrio; lujo y producción en serie; de Francia a EE. UU. (rascacielos). Reflejo de la mujer moderna y del optimismo de posguerra. Cartel: Cassandre, Carlu, Colin, McKnight Kauffer, Cappiello.</li>
+</ul>
+</div>
+<div>
+<h3>Publicidad, propaganda y Argentina</h3>
+<ul>
+<li><b>Satué</b> (2.3.4): la publicidad pasa de informar (Girardin: “honesta, concisa y sencilla”) a persuadir con psicología; cartel moderno sintético; sans serif.</li>
+<li>Cartel político (2.3.6): Primera Guerra (Leete, “Your Country Needs You”; Flagg, “I Want You”; Kollwitz), carteles <b>ROSTA</b> en Rusia (Mayakovsky, viñetas), fotomontaje en la Guerra Civil Española, monumentalismo fascista (Depero), realismo nazi. <i>Guernica</i> (1937).</li>
+<li>Propaganda nazi: <b>Goebbels</b>, carteles de frases cortas que apelan a la emoción; <b>Volksempfänger</b> (radio del pueblo, 1933): un objeto diseñado y barato para que el mensaje llegue a todos los hogares.</li>
+<li>Argentina (2.3.5): modelo agroexportador; la gráfica no es lineal sino tensión entre estilos (clásico frente a Nouveau, Nouveau frente a Déco); revistas <i>Para Ti</i> (1932) y <i>Mundo Argentino</i> (1934); humor gráfico e historieta; reelaboración local, no copia. Afiche de Geniol (Mauzan). La Plata, ciudad planificada.</li>
+</ul>
+</div>
+</div>
+<div class="key"><strong>La idea que une la unidad:</strong> la forma sigue a la función y el diseño se une a la industria, pero el mercado (styling, Déco) y la política (propaganda, nazismo, Stalin) se apropian de esas ideas. La utopía social de la Bauhaus termina cerrada por un régimen.</div>
+</div>
+
+<div class="unit" id="u3" style="border-color:var(--u3)">
+<h2>Unidad 3. Diseño moderno, consumo y diseño argentino</h2>
+<p class="big">Después de 1945 el diseño moderno deja de ser vanguardia y se vuelve estándar oficial del mundo industrial. Al mismo tiempo, la sociedad de consumo y la Guerra Fría lo usan, y 1968 lo pone en crisis. En la Argentina el diseño nace de la industrialización y entra a la universidad.</p>
+<div class="cols">
+<div>
+<h3>Contexto: Guerra Fría y consumo</h3>
+<ul>
+<li><b>Guerra Fría</b> (Hobsbawm, 3.1.1): mundo bipolar EE. UU. (capitalismo) frente a la URSS (comunismo), sin guerra directa: carrera armamentista y espacial, Corea, “tercer mundo”. <b>Plan Marshall</b> (1947) para que Europa no caiga en el comunismo; OTAN (1949); Muro de Berlín (1961); fin de la convertibilidad del dólar (1971); crisis del petróleo (1973).</li>
+<li>El diseño como arma: EE. UU. muestra bienes de consumo para probar la superioridad del capitalismo; la URSS, industria pesada y tecnología.</li>
+<li>“<b>Modo de vida americano</b>”: televisión, autos, electrodomésticos, baby boom, cultura juvenil y de masas, mujeres en el trabajo.</li>
+<li><b>1968</b> (3.1.2): revueltas juveniles en todo el mundo. Mayo francés, derechos civiles en EE. UU., Tlatelolco en México, Cordobazo (1969) en Argentina. Rechazo al comunismo soviético y al imperialismo estadounidense.</li>
+</ul>
+<h3>Estilos nacionales</h3>
+<ul>
+<li><b>Italia</b>: los vencidos salen adelante con diseño. Vespa (1945), Lambretta (1947), Olivetti, Fiat, Kartell y el plástico, Zanuso (goma espuma). <b>Bel design</b>: racional y cultural. Revistas (<i>Stile Industria</i>, <i>Domus</i>, <i>Casabella</i>), Trienal de Milán, Compasso d'Oro (1954), ADI (1956). Revista SUMMA (3.1.3): tres actitudes, <b>conformista</b>, <b>reformista</b> y <b>de oposición</b>; desde los 60 importan el usuario activo y los procesos (Trienal de 1964, “El tiempo libre”).</li>
+<li><b>Contracorrientes</b> (3.1.9): antidiseño y diseño radical (Superstudio, Archizoom, Grupo Strum): política, crítica del consumo y del objeto fetiche.</li>
+<li><b>Escandinavia</b>: funcional, ergonómico, humano, materiales naturales.</li>
+<li><b>Suiza</b> (3.1.5): neutral en las guerras; estilo tipográfico internacional: retícula, palo seco (Helvetica, Futura), fotografía, formato estándar de cartel. <b>Polonia</b>: cartel pasional, poco “vendible”.</li>
+<li><b>EE. UU.</b>: <b>Good Design</b> (racional, principios modernos; los Eames y el diseño orgánico). <b>Escuela de Nueva York</b>: inmigrantes europeos, diseño más pragmático e intuitivo; Paul Rand, Bradbury Thompson, Saul Bass.</li>
+<li>Arte: expresionismo abstracto (NY, 1947) → <b>Pop Art</b> (Hamilton, 1956; Warhol): imágenes del consumo y la publicidad. <b>Hippies</b> y psicodelia: carteles que vuelven al Art Nouveau (3.1.10), Woodstock (1969).</li>
+</ul>
+</div>
+<div>
+<h3>HfG Ulm (1953–1968)</h3>
+<ul>
+<li>Heredera de la Bauhaus en Alemania. Fundadores: Inge Aicher-Scholl, Otl Aicher, <b>Max Bill</b> (ex alumno de la Bauhaus, primer director, diseña el edificio).</li>
+<li><b>Tomás Maldonado</b> (argentino, del arte concreto): desde 1956–57 el diseño deja de ser arte; el diseñador es un <b>coordinador</b> de factores y especialistas; <b>operacionalismo científico</b>, metodología, teoría de sistemas, semiótica, ergonomía.</li>
+<li>Vínculo con <b>Braun</b>: radiotocadiscos SK4 (Gugelot y Rams), vajilla apilable TC-100. Identidad corporativa total.</li>
+<li>Cierra en 1968 por conflictos políticos. Su legado: el método y el debate ético-político sobre el rol del diseñador (3.1.8).</li>
+</ul>
+<h3>Cómo surge el diseño argentino (1940–1983)</h3>
+<ul>
+<li>América Latina, periferia proveedora de materias primas: el diseño aparece cuando se empieza a industrializar y hace falta valor agregado (marca, packaging).</li>
+<li>Años 20: modelo agroexportador, dependencia del Reino Unido (3.2.3). La <b>crisis del 30</b> y la <b>Segunda Guerra</b> cortan importaciones → <b>sustitución de importaciones (ISI)</b>. La oligarquía la acepta tarde y con dudas.</li>
+<li><b>Peronismo</b> (1945–55): Estado activo, planes quinquenales, heladeras, lavarropas, autos, aviones; inclusión obrera.</li>
+<li><b>Desarrollismo</b> (Frondizi): inversión extranjera, IKA, Fiat, Siam Di Tella (auto 1500), FATE, SOMISA. Industrialización dependiente, sin tecnología propia. Golpes de 1955, 1966 y 1976 cortan toda continuidad (3.2.2).</li>
+<li><b>Carreras pioneras</b>: UNLP (1963, CIDI; Diseño en Comunicación Visual e Industrial) y UNCuyo; inspiradas en Bauhaus y Ulm pero adaptadas a lo local (3.2.4, 3.2.5). Arte concreto-invención (Maldonado).</li>
+<li><b>Instituto Di Tella</b> (1958), “templo de las vanguardias”: pop, happenings, Minujín; su departamento gráfico (influencia suiza). <b>Distéfano</b>: el arte es expresivo y libre; el diseño responde a una necesidad concreta y busca claridad (3.2.6).</li>
+<li>América Latina (Fernández y Bonsiepe, 3.2.1; 3.2.7): valor instrumental de los objetos y valor informativo de los mensajes; materiales locales; tensión entre importar modelos y crear lenguaje propio. Cuba: cartel político tras 1959 (Félix Beltrán); Brasil: ESDI (1963).</li>
+</ul>
+</div>
+</div>
+<div class="key"><strong>La idea que une la unidad:</strong> el funcionalismo triunfa y se vuelve norma (Ulm, Braun, Good Design) justo cuando el consumo masivo lo transforma en producto. En 1968 estallan las críticas, y en la periferia el diseño depende de un proyecto industrial que la inestabilidad política interrumpe una y otra vez.</div>
+</div>
+
+<div class="unit" id="u4" style="border-color:var(--u4)">
+<h2>Unidad 4. Tendencias contemporáneas</h2>
+<p class="big">Desde fines de los 60 la modernidad entra en crisis: fin de los “grandes relatos”, sociedad del espectáculo, neoliberalismo y globalización. El diseño pierde su dogma (la forma sigue a la función) y el mercado pasa a ser su parámetro.</p>
+<div class="cols">
+<div>
+<h3>Del espectáculo al simulacro</h3>
+<ul>
+<li><b>Debord, “La sociedad del espectáculo”</b> (4.1.1): el espectáculo no es un conjunto de imágenes sino una <b>relación social mediada por imágenes</b>. Producto central del capitalismo: aliena, separa realidad de imagen, divide entre productores y consumidores pasivos. Los países centrales exportan su espectáculo a los periféricos.</li>
+<li>Siglo XXI: <b>simulacro</b>. Importa cómo se ve y no cómo es (Photoshop, espectacularización de la noticia).</li>
+<li>Hitos: crisis del petróleo (1973), caída del Muro (1989), fin de la URSS, hegemonía de EE. UU., <b>pensamiento único</b> neoliberal, “fin de la historia” (Fukuyama).</li>
+<li>Época de <b>dos proyectos</b> a la vez: conviven lo moderno y lo posmoderno (hibridación).</li>
+</ul>
+<h3>Posmodernidad y diseño</h3>
+<ul>
+<li>4.1.2: el diseño moderno cumplía un dogma; el posmoderno lo rompe. Lo moderno pasa a ser un estilo más. El parámetro de calidad es el mercado; ya no se busca cambiar la sociedad.</li>
+<li>4.1.3: diseño posmoderno estilístico y cultural; legado: la imagen sobre el objeto, la representación sobre la realidad, diseño + marketing, foco en el consumidor.</li>
+<li><b>Semantización</b> de los objetos: el significado pasa al primer plano y la función al último; el objeto mismo es ornamento y da estatus. Pastiche.</li>
+<li><b>Studio Alchimia</b> (1976) y <b>Memphis</b> (Milán, 1981, Sottsass; 4.1.4): rompe el funcionalismo y el “buen gusto”, colores, laminados, kitsch, sin teoría; objetos caros que igual llegan al mercado masivo. Diseñador estrella.</li>
+<li>Gráfica: nueva gráfica suiza (rompe sus propias reglas), New Wave (manipulación digital), punk (Sex Pistols), <b>David Carson</b> (rompe la legibilidad). <b>Grapus</b> (heredero del Mayo francés, diseño social). <b>Ecodiseño</b>, que cuestiona el consumo.</li>
+<li><b>Karim Rashid</b> (4.1.5): todo lo que evoca el pasado es kitsch; el símbolo como lenguaje universal; materiales ecológicos.</li>
+<li><b>Globalización</b> (4.1.6): el “mapa de Apple” (diseño en el centro, ensamblaje en Asia, materias primas en América Latina y África). Mirada realista (el Estado importa) frente a liberal (el Estado se diluye). Nuevas potencias: China, Brasil, India.</li>
+</ul>
+</div>
+<div>
+<h3>Argentina contemporánea</h3>
+<ul>
+<li><b>Svampa, “La sociedad excluyente”</b> (4.2.1): del modelo nacional-popular (Estado que integra, tendencia a la homogeneidad social) al modelo excluyente: Rodrigazo (1975), golpe del 24 de marzo de 1976, fin de la ISI, deuda; Alfonsín (1983–89); hiperinflación (1989); Menem: privatizaciones, apertura y convertibilidad (1991). Sociedad desigual.</li>
+<li><b>Diseño en democracia</b> (4.2.2): campaña de Alfonsín, diseño institucional público, Plan Austral, fin de la censura y explosión de medios, regreso de exiliados, identidad del rock nacional, ADG (1981), carreras de la UBA (1985), revista <i>tipoGráfica</i> (1987), Visiva (Blanco y Kogan, influencia de Memphis). Con Menem: privatizaciones, auge de la identidad corporativa, interfaces digitales y broadcasting.</li>
+<li><b>Ricardo Blanco</b> (4.2.3): Magiclick de Hugo Kogan (producto de uso bien resuelto, sin autor visible); en dictadura el diseño industrial no puede competir con lo importado; muestra en el CAyC (1978), primera vez con el nombre del diseñador; después del 83 crece lo corporativo más que el producto; crisis de 2001–03 y emigración de diseñadores.</li>
+<li>Etapas del teórico: <b>profesionalización</b> (1960–83), <b>consolidación</b> (1983–2000: explota la matrícula de comunicación visual, cae el diseño industrial, entra la computadora) y <b>siglo XXI</b> (desde 2001: crisis del neoliberalismo, Estado presente, mercado interno, Bicentenario, billetes y símbolos públicos rediseñados).</li>
+</ul>
+<h3>Los paradigmas (4.2.6)</h3>
+<ul>
+<li>El diseño se mueve entre arte, sociedad y tecnología: solo función es lento, solo tecnología pierde estética, solo estética es arte.</li>
+<li><b>1.er paradigma, Bauhaus</b>: la forma sigue a la función, la belleza surge de lo útil (diseño ético).</li>
+<li><b>2.º paradigma, consumo</b>: “lo feo no vende” (diseño comercial).</li>
+<li><b>Siglo XXI</b>: levedad (menos material, reciclable), desaparición del objeto (queda la función), diseño inclusivo; cambios evolutivos y modificatorios.</li>
+</ul>
+</div>
+</div>
+<div class="key"><strong>La idea que une la unidad:</strong> sin un estilo universal, “cada problema es un caso aparte” y conviven soluciones racionalistas, de moda y caprichosas. El mercado y el impacto mediático mandan, y en la Argentina el diseño acompaña cada modelo de país: excluyente en los 90 y de recuperación del Estado después de 2001.</div>
+</div>
+
+</div>
+
+<script>
+{
+const C={1:'var(--u1)',2:'var(--u2)',3:'var(--u3)',4:'var(--u4)'};
+const UN={1:'Unidad 1',2:'Unidad 2',3:'Unidad 3',4:'Unidad 4'};
+const E=[
+['1420–36',1,'<b>Brunelleschi</b> calcula y construye la cúpula de Santa María del Fiore: el cálculo previo da origen a la idea de proyecto.'],
+['1453',1,'Caída de Constantinopla: sabios bizantinos llevan manuscritos clásicos a Italia.'],
+['c. 1455',1,'<b>Gutenberg</b> imprime la Biblia de 42 líneas con tipos móviles: la primera producción en serie.'],
+['1492',1,'Llegada de Colón a América: nuevos horizontes y expansión europea.'],
+['c. 1500',1,'<b>Manuzio</b> en Venecia: itálica (Griffo), formato octavo, marca del delfín y el ancla. Jenson, la romana.'],
+['s. XVI',1,'Cinquecento: Leonardo, Miguel Ángel, Rafael. Tory y Garamond en Francia. La calcografía reemplaza a la xilografía.'],
+['s. XVII',1,'Absolutismo y Contrarreforma: <b>Barroco</b>. La imagen como estímulo de compra; panfletos y diarios.'],
+['s. XVIII',1,'Rococó, Ilustración, la <b>Enciclopedia</b>, Neoclasicismo.'],
+['1789',1,'<b>Revolución Francesa</b>: la burguesía llega al poder político.'],
+['1760–1840',1,'<b>Revolución Industrial</b> en Inglaterra: algodón, vapor, carbón, hierro; del taller a la fábrica.'],
+['1814',1,'Imprenta mecánica a vapor y máquina plano-cilíndrica: grandes tiradas y formatos.'],
+['1837–1901',1,'Era victoriana: historicismo, ornamento, litografía y cromolitografía.'],
+['1851',1,'<b>Exposición Universal de Londres</b>: el “sistema americano” de piezas intercambiables.'],
+['1861',1,'<b>Morris</b> funda Morris, Marshall, Faulkner &amp; Co.: Arts and Crafts (inspirado en Ruskin).'],
+['1880',2,'Argentina: modelo agroexportador; llegan inmigrantes y se mira a Europa.',1],
+['1880–1914',1,'<b>Belle Époque</b>: esplendor burgués, cartel (Chéret, Toulouse-Lautrec, Mucha).'],
+['1891',1,'Kelmscott Press de Morris.'],
+['1895',1,'Tienda L\'Art Nouveau de Bing: nombre del estilo. En 1897, la Secesión vienesa.'],
+['1907',2,'<b>Deutscher Werkbund</b> (Muthesius). <b>Behrens</b> entra en AEG. Nace el cubismo.'],
+['1908',2,'<b>Ford T</b> y la cadena de montaje. Loos, <b>“Ornamento y delito”</b>.'],
+['1914',2,'Debate <b>Muthesius vs van de Velde</b> (tipificación frente a libertad del artista).'],
+['1914–18',2,'<b>Primera Guerra Mundial</b>: el cartel bélico de reclutamiento.'],
+['1916–17',2,'Dadá (1916). De Stijl (1917). <b>Revolución Rusa</b> (1917) → constructivismo y carteles ROSTA.'],
+['1919',2,'<b>Bauhaus</b> en Weimar (Gropius).'],
+['1920',2,'<b>Vkhutemas</b> en Moscú.'],
+['1923–27',2,'Bauhaus en su fase industrial (Dessau desde 1925). Sloan en General Motors: nace el <b>styling</b>.'],
+['1925',2,'Exposición de Artes Decorativas de París: <b>Art Déco</b>.'],
+['1929',2,'<b>Crack de Wall Street</b> y Gran Depresión. Luego el New Deal (Roosevelt, 1933).'],
+['1930',2,'Argentina: crisis del modelo agroexportador; comienza la sustitución de importaciones.',1],
+['1932–34',2,'Argentina: revistas <i>Para Ti</i> (1932) y <i>Mundo Argentino</i> (1934); gráfica Déco.',1],
+['1933',2,'Los nazis llegan al poder: cierra la <b>Bauhaus</b>. Goebbels y la radio del pueblo (Volksempfänger).'],
+['1936–39',2,'Guerra Civil Española: fotomontaje. <i>Guernica</i> (1937).'],
+['1939–45',3,'<b>Segunda Guerra Mundial</b>. En Argentina se aceleran la ISI y la industria local.',0],
+['1945',3,'17 de octubre: <b>peronismo</b>. Planes quinquenales, electrodomésticos nacionales.',1],
+['1945–47',3,'Italia: <b>Vespa</b> (1945) y Lambretta (1947).'],
+['1947',3,'<b>Plan Marshall</b>. Comienza la Guerra Fría. Expresionismo abstracto en Nueva York.'],
+['1953',3,'<b>HfG Ulm</b> (Max Bill, Otl Aicher, Inge Aicher-Scholl).'],
+['1954–56',3,'Compasso d\'Oro (1954), ADI (1956). Hamilton y el Pop (1956). Braun y Ulm (SK4).'],
+['1956–57',3,'<b>Tomás Maldonado</b> conduce Ulm: método científico, el diseño no es arte.',1],
+['1958',3,'<b>Instituto Di Tella</b> en Buenos Aires. Desarrollismo (Frondizi).',1],
+['1959',3,'Revolución Cubana: cartel político latinoamericano.'],
+['1961',3,'Muro de Berlín.'],
+['1963',3,'La Plata: <b>CIDI</b> y carreras de diseño en la UNLP; también en UNCuyo. ESDI en Brasil.',1],
+['1966',3,'Golpe de <b>Onganía</b> (Noche de los Bastones Largos); Siam Di Tella entra en crisis.',1],
+['1968',3,'<b>Mayo francés</b> y revueltas globales. Cierra Ulm. Antidiseño y diseño radical en Italia.'],
+['1969',3,'<b>Cordobazo</b>. Woodstock.',1],
+['1973',4,'<b>Crisis del petróleo</b>: irrumpe el proyecto posmoderno; ecodiseño.'],
+['1976',4,'24 de marzo: <b>golpe militar</b>, desindustrialización. Studio Alchimia en Italia.',1],
+['1978',4,'Muestra en el CAyC: por primera vez productos con el nombre del diseñador.',1],
+['1981',4,'<b>Memphis</b> (Sottsass, Milán). Se crea la ADG en Argentina.'],
+['1983',4,'<b>Vuelta a la democracia</b> (Alfonsín): campaña política diseñada, fin de la censura.',1],
+['1985',4,'Plan Austral. Carreras de diseño en la UBA.',1],
+['1987',4,'Primer número de la revista <i>tipoGráfica</i>.',1],
+['1989–91',4,'Cae el Muro, se disuelve la URSS: <b>pensamiento único</b> neoliberal. Hiperinflación; <b>Menem</b> y privatizaciones; convertibilidad (1991).',0],
+['1990s',4,'Espectáculo y shopping; David Carson; diseño corporativo y digital; explota la matrícula de comunicación visual.'],
+['2001',4,'<b>Crisis del neoliberalismo</b>: cae De la Rúa; luego Estado presente y mercado interno.',1],
+['2010',4,'Bicentenario: rediseño de símbolos y billetes; el diseño en lo público.',1],
+['Hoy',4,'Simulacro, globalización (el mapa de Apple), levedad, diseño inclusivo.']
+];
+const AR=new Set(['1880','1930','1932–34','1945','1956–57','1958','1963','1966','1969','1976','1978','1983','1985','1987','2001','2010']);
+const P=[
+['Filippo Brunelleschi',1,'Florencia, s. XV','Proyectó y construyó la cúpula de Santa María del Fiore calculando todo antes de empezar, sin andamiaje completo.','Separa proyecto y ejecución: nace la idea de proyecto y el arquitecto como intelectual. Antecedente lejano de la metodología de Ulm.'],
+['León Battista Alberti',1,'Italia, s. XV','Teórico del arte: sistematizó la perspectiva y sostuvo que el arte debe basarse en la razón y la matemática.','Une arte y ciencia: expresa el racionalismo renacentista.'],
+['Leonardo da Vinci',1,'Florencia y Milán, fines del s. XV y principios del XVI','<i>La última cena</i>, <i>La Gioconda</i> (sfumato), estudios de anatomía, vuelo y máquinas.','Modelo de “hombre universal” que une arte y ciencia; el genio individual del Renacimiento.'],
+['Miguel Ángel',1,'Florencia y Roma, s. XVI','Escultor y pintor: la Capilla Sixtina, el cuerpo humano monumental.','Considerado genio en vida: el artista deja de ser artesano anónimo.'],
+['Rafael',1,'Roma, s. XVI','Madonas, <i>La ninfa Galatea</i>, retratos papales.','Crea una “idea de belleza” ideal que se vuelve canon académico (el que después rechazan las vanguardias).'],
+['Johannes Gutenberg',1,'Maguncia (Alemania), c. 1450–1455','Tipos móviles metálicos reutilizables, tinta oleosa, prensa de tornillo; Biblia de 42 líneas.','Primera producción en serie: multiplica el saber, la alfabetización y el debate (Reforma). Base de toda la comunicación visual.'],
+['Aldo Manuzio',1,'Venecia, c. 1500','Imprenta Aldina: formato octavo (libro portátil), itálica con Francesco Griffo, marca del delfín y el ancla.','El libro se vuelve accesible y circulan los clásicos; antecedente de la identidad de marca.'],
+['Nicolas Jenson',1,'Venecia, s. XV','Diseñó una de las romanas más legibles.','Base de la tipografía moderna; abandono de la gótica.'],
+['Geoffroy Tory',1,'Francia, s. XVI','Introdujo acento, apóstrofo y cedilla; escribió <i>Champ Fleury</i>; letras proporcionadas al cuerpo.','Promueve el francés frente al latín: la imprenta ayuda a fijar los idiomas nacionales.'],
+['Claude Garamond',1,'París, s. XVI','Creó la familia Garamond y una fundición tipográfica independiente.','Separa el diseño de tipos de la impresión de libros: especialización del oficio.'],
+['Diderot y D\'Alembert',1,'Francia, s. XVIII','Editaron la <i>Enciclopedia</i>, con texto e imágenes de ciencias, artes y oficios.','Ilustración: ordenar y difundir el saber con la razón; la imagen como información.'],
+['John Ruskin',1,'Inglaterra, s. XIX','Crítico que admiraba el gótico y defendía unir arte y trabajo al servicio de la sociedad.','Reacciona contra la industria que separó el arte de la vida: inspira el Arts and Crafts.'],
+['William Morris',1,'Inglaterra, 1861 (Morris &amp; Co.) y 1891 (Kelmscott Press)','Fundó el Arts and Crafts: muebles, papeles pintados, textiles y libros hechos a mano.','Rechaza la máquina por su costo humano. Su contradicción: diseño social que solo pueden pagar los ricos. Lo retoma Gropius.'],
+['Gottfried Semper',1,'Alemania e Inglaterra, s. XIX','Propuso aceptar la industria: el diseño surge de idea, materiales, técnica y contexto.','Antecedente teórico del funcionalismo.'],
+['Owen Jones',1,'Londres, 1856','Publicó <i>La gramática del ornamento</i>.','Muestra el ornamento victoriano y acerca a Occidente los motivos islámicos.'],
+['Louis Prang',1,'EE. UU., s. XIX','Revolucionó la impresión en color (cromolitografía); “padre de las tarjetas de Navidad”.','La imagen en color se vuelve masiva y comercial.'],
+['Jules Chéret',1,'París, segunda mitad del s. XIX','Más de 1000 carteles litográficos con mujeres alegres (las “chéretas”).','“Padre del cartel moderno”: la publicidad pasa de informar a atraer. La calle como vidriera de la burguesía.'],
+['Toulouse-Lautrec y Alphonse Mucha',1,'París, años 1890','Carteles de cabaret (Lautrec) y de Sarah Bernhardt (Mucha, <i>Gismonda</i>, 1894).','Cartel artístico del Art Nouveau: influencia japonesa, línea curva, figura femenina.'],
+['Samuel Bing',1,'París, 1895','Abrió la tienda L\'Art Nouveau.','Le dio nombre al estilo: el Art Nouveau nace ligado al comercio.'],
+['Gustav Klimt',1,'Viena, 1897','Presidente de la Secesión vienesa.','Los jóvenes se separan del arte oficial; la Secesión es más geométrica que el Nouveau francés.'],
+['Peter Behrens',2,'Berlín, AEG, desde 1907','Diseñó la identidad completa de AEG: logo, tipografía, unos 120 productos y la fábrica de turbinas (1908).','Primer diseñador industrial: une arte y técnica en una empresa. Maestro de Gropius, Mies y Le Corbusier.'],
+['Hermann Muthesius',2,'Alemania, 1907 (Werkbund) y 1914 (debate)','Tras años en Inglaterra impulsó la Deutscher Werkbund y defendió la tipificación.','Quiere productos alemanes de calidad para exportar: diseño para la nación y la industria.'],
+['Henry van de Velde',2,'Alemania, debate de 1914','Defendió la libertad creativa del artista contra la tipificación.','El artista frente a la norma industrial; para él el arte es para pocos.'],
+['Adolf Loos',2,'Viena, 1908','Escribió “Ornamento y delito” y “De un pobre hombre rico”.','Ataca el ornamento como atraso cultural, despilfarro y explotación del artesano: base del funcionalismo.'],
+['Henry Ford',2,'Detroit (EE. UU.), 1908','Modelo T y cadena de montaje; duplicó salarios.','Producción y consumo en masa: la utilidad antes que la belleza.'],
+['Frederick Taylor',2,'EE. UU., fines del s. XIX y principios del XX','Organización científica del trabajo: medir tiempos y eliminar movimientos.','Eficiencia y abaratamiento, pero trabajo monótono: la razón aplicada a la fábrica.'],
+['Frank Lloyd Wright',2,'EE. UU., 1890–1950','Arquitectura orgánica: casas integradas a la naturaleza (Casa de la Cascada), influencia japonesa.','Lo funcional sin rigidez: el edificio crece desde adentro. Antecedente del diseño orgánico.'],
+['Le Corbusier',2,'Francia, años 20 y 30','Arquitecto y urbanista: espacio continuo a todas las escalas, vivienda racional.','Plantea el urbanismo como el problema social del funcionalismo.'],
+['Walter Gropius',2,'Weimar y Dessau, 1919–1928','Fundó y dirigió la Bauhaus; escribió su programa (“volver al artesanado”).','Tras la Primera Guerra busca unir arte, artesanía e industria para todas las clases sociales. Luego enseña en Harvard.'],
+['Hannes Meyer',2,'Dessau, 1928–1930','Director de la Bauhaus: diseño para las necesidades del pueblo, vivienda barata.','La etapa más social y política de la escuela.'],
+['Mies van der Rohe',2,'Bauhaus 1930–33; Chicago después','Último director de la Bauhaus; arquitectura pura de acero y vidrio (Pabellón de Barcelona).','Racionalismo como utopía, sin preocupación social. Lleva el modelo a EE. UU. (IIT).'],
+['Marcel Breuer',2,'Bauhaus, Dessau, años 20','Muebles de tubo de acero, livianos y para producir en serie.','El mueble como pequeña arquitectura: la Bauhaus pasa de la pieza única a la industria.'],
+['László Moholy-Nagy',2,'Bauhaus desde 1923; Chicago, 1937','Fotografía, fotomontaje, fotogramas, nueva tipografía; fundó la New Bauhaus.','Trae el constructivismo a la Bauhaus e impone el diseño gráfico como disciplina.'],
+['Kandinsky, Klee, Itten y Albers',2,'Bauhaus, Weimar y Dessau','Maestros del curso preliminar: color, forma, educación estética.','El arte de vanguardia aplicado a la enseñanza del diseño.'],
+['Piet Mondrian y Theo van Doesburg',2,'Holanda, 1917 (De Stijl)','Neoplasticismo: recta, ángulo recto, primarios, blanco y negro.','Buscan un lenguaje universal sin rastros del pasado; influyen en la Bauhaus.'],
+['Malevich, Tatlin y Rodchenko',2,'Rusia, 1913–1930 (Vkhutemas)','Suprematismo (Malevich) y constructivismo (Tatlin, Rodchenko): el arte como técnica.','La Revolución Rusa pide objetos y carteles para construir una sociedad nueva. Stalin los silencia.'],
+['El Lissitzky',2,'Rusia y Alemania, años 20','Diseñador constructivista que conectó el Vkhutemas con la Bauhaus.','Circulación de ideas entre las dos escuelas.'],
+['Picasso y Braque',2,'París, 1907–1914','Fundaron el cubismo; <i>Guernica</i> de Picasso (1937).','Rompen la perspectiva renacentista: primera vanguardia.'],
+['Marcel Duchamp y Tristan Tzara',2,'Zúrich y París, desde 1916','Dadá: antiarte, ready-mades, manifiestos absurdos.','Respuesta nihilista a la Primera Guerra.'],
+['Lucian Bernhard',2,'Berlín, principios del s. XX','Plakatstil: cartel sintético con solo el producto y la marca.','Funcionalismo aplicado al cartel en una calle saturada de imágenes.'],
+['Alfred Sloan',2,'General Motors, EE. UU., 1923–1927','Variedad de modelos y colores, cambio anual, sección “Art and Color”.','Inventa el styling: vender por la apariencia y superar a Ford. Raíz de la obsolescencia programada.'],
+['Raymond Loewy',2,'EE. UU., años 30','Diseñador del styling: aerodinámica, carcasas, simplificación visual.','Ayuda a salir de la Gran Depresión renovando productos.'],
+['Cassandre',2,'Francia, 1923–1936','Carteles Art Déco sintéticos, de planos de color y gran poder de retención.','Lleva el arte moderno (cubismo) a la comunicación visual.'],
+['Joseph Goebbels',2,'Alemania nazi, desde 1933','Ministro de propaganda: carteles emotivos y la radio del pueblo (Volksempfänger).','Usa el diseño y los medios para llegar a todos los hogares: el diseño al servicio del totalitarismo.'],
+['Juan Domingo Perón',3,'Argentina, 1945–1955','Planes quinquenales, industria nacional, derechos obreros.','La ISI crea demanda de diseño local y las bases de las carreras de los 60.',1],
+['Max Bill',3,'Ulm, 1953–1956','Ex alumno de la Bauhaus; cofundador y primer director de la HfG Ulm; diseñó su edificio.','Continuidad de la Bauhaus en la Alemania de posguerra.'],
+['Otl Aicher e Inge Aicher-Scholl',3,'Ulm, 1953','Cofundadores de la HfG Ulm; Aicher, diseñador de identidades.','Reconstruir Alemania con diseño y ética después del nazismo.'],
+['Tomás Maldonado',3,'Buenos Aires (arte concreto, años 40) y Ulm (director desde 1956–57)','Llevó la escuela a un método científico (“operacionalismo”); el diseñador como coordinador.','Separa el diseño del arte. Es el puente entre la Argentina y Europa.',1],
+['Dieter Rams y Hans Gugelot',3,'Braun, Alemania, 1956','Radiotocadiscos SK4.','Ícono de la alianza entre Ulm y la industria: el funcionalismo hecho producto.'],
+['Charles y Ray Eames',3,'EE. UU., años 40 y 50','Sillas de madera moldeada y primeras sillas de plástico producidas en serie.','Good Design y diseño orgánico: tecnología con calidez.'],
+['Paul Rand y Saul Bass',3,'Nueva York y Los Ángeles, posguerra','Rand: identidades y collage; Bass: títulos de cine y logos.','Escuela de Nueva York: el modernismo europeo vuelto pragmático.'],
+['Richard Hamilton y Andy Warhol',3,'Londres (1956) y Nueva York (años 60)','Hamilton hizo el collage que inicia el Pop; Warhol, serigrafías de productos y celebridades.','El arte toma las imágenes de la sociedad de consumo.'],
+['Zanuso, Kartell y Piaggio',3,'Italia, posguerra','Muebles de goma espuma y nylon (Zanuso); plástico (Kartell); la Vespa (Piaggio, 1945).','Italia, país vencido, se recupera con diseño (bel design).'],
+['Superstudio y Archizoom',3,'Florencia, fines de los 60','Antidiseño y diseño radical: utopías negativas, crítica del consumo.','Respuesta a 1968: cuestionan el bel design y el objeto fetiche.'],
+['Torcuato Di Tella',3,'Buenos Aires, 1958','Su fundación creó el Instituto Di Tella; la empresa Siam Di Tella fabricó electrodomésticos y autos.','Industria nacional y vanguardia cultural unidas en el desarrollismo.',1],
+['Juan Carlos Distéfano',3,'Instituto Di Tella, años 60','Diseñador gráfico del Di Tella.','Define la diferencia entre arte (expresión libre) y diseño (resuelve una necesidad).',1],
+['Guy Debord',4,'Francia, 1967','Escribió <i>La sociedad del espectáculo</i>.','El espectáculo es una relación social mediada por imágenes: crítica del capitalismo; anticipa el Mayo francés.'],
+['Ettore Sottsass',4,'Milán, 1981','Fundó Memphis: muebles de colores, laminados, kitsch.','Rompe el funcionalismo y el “buen gusto”: el posmodernismo en el objeto.'],
+['David Carson',4,'EE. UU., años 90','Diseño editorial que rompe la legibilidad.','Expresión de la posmodernidad y de la computadora.'],
+['Karim Rashid',4,'Nueva York, actualidad','Diseñador de objetos: el pasado es kitsch, el símbolo como lenguaje universal, materiales ecológicos.','El diseñador estrella del mundo globalizado.'],
+['Hugo Kogan',4,'Argentina, desde los 60','Diseñó el encendedor Magiclick; cofundó Visiva con Ricardo Blanco (1984).','El diseño industrial argentino de producto: útil, novedoso, sin autor visible.',1],
+['Ricardo Blanco',4,'Argentina, desde los 60','Diseñador industrial y teórico; Visiva (1984); muestra del CAyC (1978).','Cuenta cómo la dictadura y la apertura afectaron al diseño industrial; el autor en el diseño.',1],
+['Raúl Alfonsín y Carlos Menem',4,'Argentina, 1983–1989 y 1989–1999','Alfonsín: vuelta a la democracia, Plan Austral. Menem: privatizaciones, convertibilidad.','Dos momentos del diseño: lo público en democracia y después el auge corporativo neoliberal.',1]
+];
+const A=[
+['Arte, artesanía e industria','La tensión central de la materia: ¿el diseño es arte, oficio o parte de la industria?',[[1,'Gutenberg: el oficio se vuelve serie'],[1,'Revolución Industrial: el diseño se separa de la fabricación'],[1,'Ruskin y Morris: volver a la artesanía'],[1,'Semper: aceptar la industria'],[2,'Werkbund: Muthesius (tipo) vs van de Velde (artista)'],[2,'Behrens en AEG: primer diseñador industrial'],[2,'Bauhaus: del artesanado (1919) a “arte y técnica” (1923)'],[2,'Vkhutemas: artistas para la industria'],[3,'Ulm y Maldonado: el diseño no es arte'],[3,'Distéfano: arte expresivo, diseño que resuelve'],[4,'Memphis: el diseño vuelve a ser objeto de autor'],[4,'Blanco: arte, sociedad y tecnología en equilibrio']]],
+['El ornamento','Del ornamento como signo de poder al “delito” y de vuelta: cada época decide qué hacer con él.',[[1,'Barroco y rococó: ornamento del poder absoluto'],[1,'Victoriana: ornamento pegado, mezcla de estilos'],[1,'Belle Époque: más ornamento, más poder'],[1,'Art Nouveau: ornamento integrado, primer estilo moderno'],[2,'Loos: ornamento y delito'],[2,'Funcionalismo y Bauhaus: lo eliminan'],[2,'Art Déco: último estilo ornamentista'],[2,'Styling: la carcasa como nuevo ornamento'],[3,'Hippies: vuelve el Art Nouveau'],[4,'Posmodernismo: el objeto mismo es ornamento (semantización)'],[4,'Memphis: ornamento, color y kitsch']]],
+['Forma y función','El dogma moderno y su caída.',[[1,'Sullivan: la forma sigue a la función'],[1,'Wright: lo orgánico'],[2,'Behrens y la Nueva Objetividad'],[2,'Ford: utilidad antes que belleza'],[2,'Bauhaus: útil, bello, durable y barato'],[3,'Ulm, Braun, Good Design: el funcionalismo hecho norma'],[3,'Pop y consumo: la imagen importa más'],[4,'Posmoderno: lo moderno es solo un estilo'],[4,'Paradigmas: de “la belleza surge de lo útil” a “lo feo no vende”']]],
+['Proyecto, razón y serie','La modernidad como planificación: pensar antes de hacer.',[[1,'Brunelleschi: cálculo previo'],[1,'Alberti, perspectiva; Pacioli, proporción'],[1,'Ilustración y Enciclopedia: ordenar el saber'],[1,'1851: piezas intercambiables'],[2,'Taylor y Ford: organizar el trabajo'],[2,'Tipificación, estandarización, intercambiabilidad'],[3,'Ulm: metodología científica, teoría de sistemas'],[3,'Suiza: la retícula'],[4,'Crisis de la razón: “cada problema es un caso aparte”']]],
+['¿Quién define el gusto?','La relación entre clases sociales y diseño.',[[1,'Mecenas y burguesía mercantil del Renacimiento'],[1,'Corte absolutista: barroco'],[1,'Burguesía en el poder (1789)'],[1,'Belle Époque: el burgués elige qué es bello'],[1,'Morris: diseño social pero caro'],[2,'Bauhaus y Vkhutemas: diseño para el pueblo'],[2,'Masas y consumo: styling, Art Déco'],[3,'Modo de vida americano, cultura juvenil, Pop'],[4,'Espectáculo: consumidores pasivos de imágenes'],[4,'Sociedad excluyente: mercado segmentado por clase']]],
+['Diseño, poder y propaganda','El diseño como herramienta política.',[[1,'Imprenta y Reforma'],[1,'Barroco: propaganda de la Iglesia y del rey'],[1,'Caricatura y Enciclopedia como protesta'],[2,'Cartel de la Primera Guerra; ROSTA'],[2,'Nazis: Goebbels, radio del pueblo; cierran la Bauhaus; Stalin cierra el Vkhutemas'],[3,'Guerra Fría: el consumo como vidriera del capitalismo'],[3,'Cuba 1959, Mayo del 68, Cordobazo'],[4,'Grapus, diseño social'],[4,'Alfonsín, Plan Austral, Bicentenario']]],
+['Técnica de reproducción y comunicación visual','Cada nueva técnica cambia la comunicación y el rol del diseñador.',[[1,'Xilografía → tipos móviles'],[1,'Calcografía'],[1,'Imprenta a vapor (1814)'],[1,'Litografía, cromolitografía: el cartel'],[1,'Fotografía'],[2,'Huecograbado, fotomontaje, radio, cine'],[3,'Televisión, plástico, serigrafía pop'],[4,'Computadora: New Wave, Carson'],[4,'Internet, simulacro, desaparición del objeto']]],
+['Centro y periferia: Argentina','La Argentina recibe, adapta y reelabora; su diseño depende del modelo de país.',[[1,'Modelo agroexportador; la mirada puesta en Europa'],[2,'Gráfica Nouveau y Déco reelaborada (Para Ti, Mundo Argentino)'],[3,'Crisis del 30 y Segunda Guerra: ISI'],[3,'Peronismo: industria y consumo popular'],[3,'Desarrollismo, Di Tella, carreras UNLP y Cuyo (Bauhaus y Ulm adaptados)'],[3,'Maldonado: de Argentina a Ulm'],[4,'1976: desindustrialización'],[4,'1983: diseño en democracia'],[4,'1990: neoliberalismo, auge corporativo, cae el diseño industrial'],[4,'2001: Estado presente; mapa de Apple: seguimos en la periferia']]],
+['Las crisis como motor','Casi cada cambio del diseño responde a una crisis.',[[1,'Crisis del s. XVII → barroco'],[1,'Revolución Industrial → Arts and Crafts'],[2,'Primera Guerra → Dadá, Bauhaus, Vkhutemas'],[2,'1929 → styling y New Deal'],[3,'Segunda Guerra → Ulm, bel design, ISI argentina'],[3,'1968 → antidiseño y diseño radical'],[4,'1973 → posmoderno y ecodiseño'],[4,'2001 → recuperación de lo público']]]
+];
+const T=[
+['Unidad 1'],
+['Teórico 1','Inicios de la modernidad: cambio de mentalidad, idea de proyecto, antropocentrismo, imprenta.','Teórico 2 (era de la máquina)'],
+['1.1.1','(Hauser) El Renacimiento: burguesía, individualismo como programa, racionalismo; arte gótico (suma) vs renacentista (todo).','1.1.2; esplendor burgués; 4.1.3'],
+['1.1.2','Renacimiento en Italia: humanismo, individualismo, mecenazgo; cálculo previo de Brunelleschi.','Ulm (método); proyecto'],
+['1.1.3','Las matemáticas y las artes; la imprenta: tipos móviles reutilizables, serie, estandarización del saber.','1851; Ford; tecnología de reproducción'],
+['1.1.4','(Meggs) Diseño gráfico renacentista: Jenson, Manuzio, Griffo, Tory, Garamond.','Suiza (tipografía); Behrens'],
+['1.1.5','El siglo de la tipografía: incunables, xilografía, calcografía, imagen didáctica.','Litografía victoriana'],
+['1.1.6','(Gombrich) Leonardo científico, Miguel Ángel monumental, Rafael ideal.','El artista-genio vs el diseñador coordinador (Maldonado)'],
+['Teórico 2','La era de la máquina: burguesía, razón, Revolución Industrial, la idea de proyecto como bisagra.','Funcionalismo'],
+['1.2.1','(Huxley) El tiempo y la máquina: del tiempo natural al reloj; la ciudad reemplaza al cosmos.','Taylor; sociedad del espectáculo'],
+['1.2.2','(Hobsbawm) La Revolución Industrial: algodón, enclosures, proletariado, Gran Bretaña taller del mundo.','Arts and Crafts; Argentina agroexportadora'],
+['1.2.3','De la artesanía al arte industrial: el diseño se separa de la fabricación; ornamento y estatus; Pugin, Ruskin, Morris.','Loos; Werkbund'],
+['1.2.4','Particularismo estético vs utilitarismo; Semper; 1851 y el sistema americano; Taylor; estética de la máquina.','Muthesius; Ford; Bauhaus'],
+['1.2.5','Artes y Oficios: Ruskin, Morris, Kelmscott Press.','Programa de la Bauhaus (volver al artesanado)'],
+['1.2.6','Gráfica victoriana: litografía, cromolitografía, Prang, Owen Jones, carteles.','Cartel de la Belle Époque; posmoderno (mezcla)'],
+['Teórico 3','Esplendor de la burguesía: mostrar, ornamento = estatus, Japón, positivismo.','Loos; sociedad del espectáculo'],
+['1.3.1','(Hobsbawm) El arte en la era burguesa: realismo, impresionismo, cartel, Art Nouveau primer estilo moderno.','Vanguardias (ruptura)'],
+['1.3.2','El triunfo de la línea curva: la curva como lo orgánico y natural.','De Stijl (la recta); hippies'],
+['1.3.3','Art Nouveau por países; Secesión vienesa; Behrens.','Werkbund; Memphis'],
+['1.3.4','(Satué) Londres y París: plano-cilíndrica, litografía, Chéret, calles comerciales.','Styling; shopping de los 90'],
+['1.3.5','Carteles artísticos: Bing, Mucha, Toulouse-Lautrec, Guimard.','Psicodelia y carteles hippies'],
+['Unidad 2'],
+['Teórico 1','Funcionalismo: función sobre forma, Loos, Behrens, Plakatstil, tipificación.','Ulm; paradigma Bauhaus'],
+['2.1.1','(Loos) Ornamento y delito.','Art Nouveau; Memphis; semantización'],
+['2.1.2','La época del funcionalismo: 5 principios, Le Corbusier, Gropius, Mies, Wright, vanguardias.','Ulm; diseño escandinavo'],
+['2.1.3','Génesis del diseño del s. XX: Secesión, Ver Sacrum, Behrens y la Nueva Objetividad.','Suiza; identidad corporativa en los 90'],
+['2.1.4','Historia del diseño industrial: Alemania, Muthesius, Werkbund, Behrens, Ford.','Styling (GM vs Ford)'],
+['2.1.5','Debate de la Werkbund: tipificación (Muthesius) vs creación libre (van de Velde).','Ulm vs Memphis; Distéfano'],
+['2.1.6','(Loos) De un pobre hombre rico: el arte como estatus que encierra.','Esplendor burgués; Rashid'],
+['Teórico 2','Revolución de las vanguardias: ruptura con lo burgués; escuelas Bauhaus y Vkhutemas.','Antidiseño de los 60'],
+['2.2.1','(Gropius) Programa de la Bauhaus: volver al artesanado, unidad de las artes en la arquitectura.','Morris; Max Bill'],
+['2.2.2','La Bauhaus: objetivos, tres etapas, muebles, pedagogía y diáspora.','Ulm; carreras UNLP y Cuyo'],
+['2.2.3','Vkhutemas: arte y técnica para la industria soviética; Tatlin, Rodchenko.','Guerra Fría (diseño en la URSS)'],
+['2.2.4','La Bauhaus impone el diseño gráfico: Moholy-Nagy, constructivismo, De Stijl, fotografía.','Suiza; New Wave'],
+['2.2.5','Vanguardias: ruptura con el s. XIX; arte primitivo y africano.','Posmodernismo (fin de la ruptura)'],
+['2.2.6','Las artes desde 1914: vanguardias y medios de masas (cine, radio, prensa).','Sociedad del espectáculo'],
+['Teórico 3','Tendencia de masas: arte para grandes públicos, alta cultura vs cultura popular.','Pop; espectáculo'],
+['2.3.1','Entreguerras capitalista: 1929, Keynes vs ortodoxia, New Deal, nazifascismo, fordismo.','ISI argentina; neoliberalismo'],
+['2.3.2','El styling: GM vs Ford, cambio anual, obsolescencia.','Loos (vida útil); posmoderno; “lo feo no vende”'],
+['2.3.3','Art Déco: último estilo ornamentista, reflejo de su época.','Art Nouveau; Argentina'],
+['2.3.4','(Satué) Gráfica europea de entreguerras: de informar a persuadir, cartel moderno.','Propaganda; marketing de los 90'],
+['2.3.5','El lenguaje gráfico en la Argentina 1900–1950: tensiones entre estilos, reelaboración local.','Fernández y Bonsiepe'],
+['2.3.6','Política, revolución y guerra: historia del cartel político.','Cuba; Grapus; Alfonsín'],
+['Unidad 3'],
+['Teórico 1','Diseño moderno y sociedad de consumo: el moderno se vuelve estándar; Guerra Fría; crisis del 68.','Unidad 4'],
+['3.1.1','(Hobsbawm) La Guerra Fría.','Plan Marshall e Italia; globalización'],
+['3.1.2','1968, el año de todas las revueltas.','Antidiseño; Grapus; Cordobazo'],
+['3.1.3','SUMMA, diseño italiano: actitudes conformista, reformista, de oposición; Trienal, revistas.','Memphis; Vespa'],
+['3.1.4','Diseño escandinavo: funcional, humano.','Wright; diseño orgánico'],
+['3.1.5','Estilos nacionales: Suiza, Italia, Polonia.','Bauhaus; Di Tella'],
+['3.1.6','Good Design: los Eames, diseño orgánico; la reacción posmoderna.','Styling; Memphis'],
+['3.1.7','Escuela de Nueva York: Rand, Thompson, Bass.','Diáspora de la Bauhaus'],
+['3.1.8','HfG Ulm: Bill, Maldonado, ciencia, Braun.','Bauhaus; carreras argentinas'],
+['3.1.9','Bel design y contracorrientes: antidiseño, Superstudio, Archizoom.','1968; Memphis'],
+['3.1.10','Carteles hippies: vuelven al Art Nouveau.','1.3.5; psicodelia'],
+['Teórico 2','Cómo surge el diseño argentino: periferia, ISI, peronismo, desarrollismo, carreras.','Unidad 4 Argentina'],
+['3.2.1','(Fernández y Bonsiepe) Diseño en América Latina: valor instrumental e informativo, lo local.','Globalización'],
+['3.2.2','Argentina 1940–1983: ISI, crecimiento, crisis; golpes que cortan la continuidad.','Svampa'],
+['3.2.3','Industria argentina 1925–1955: auge, expansión y crisis.','1929; Segunda Guerra'],
+['3.2.4','La carrera de diseño en La Plata: CIDI 1963, comunicación visual.','Bauhaus y Ulm'],
+['3.2.5','La carrera en Cuyo: pionera, Bauhaus + Ulm adaptados a lo local.','Ulm'],
+['3.2.6','La gráfica del Di Tella; Distéfano: arte vs diseño.','Maldonado'],
+['3.2.7','Diseño gráfico en América Latina: Cuba, Brasil, México, Chile.','Cartel político'],
+['Unidad 4'],
+['Teórico 1','Tendencias contemporáneas: espectáculo, posmoderno, Memphis, New Wave, simulacro.','Unidad 3'],
+['4.1.1','(Debord) La sociedad del espectáculo.','Huxley; esplendor burgués (mostrar)'],
+['4.1.2','Integración socioeconómica y disolución disciplinar: el mercado como parámetro.','Muthesius vs van de Velde'],
+['4.1.3','Posmodernidad y diseño: estilo, cultura, imagen sobre el objeto.','Art Nouveau; styling'],
+['4.1.4','Memphis: contra el funcionalismo y el buen gusto.','Loos; Bauhaus'],
+['4.1.5','Entrevista a Karim Rashid: el pasado es kitsch, símbolo universal.','Vanguardias (rechazo del pasado)'],
+['4.1.6','¿Cómo entender la globalización? El mapa de Apple.','Revolución Industrial (taller del mundo)'],
+['Teórico 2','Diseño contemporáneo argentino: profesionalización, consolidación, siglo XXI.','Unidad 3'],
+['4.2.1','(Svampa) La sociedad excluyente: de lo nacional-popular al neoliberalismo.','Peronismo; ISI'],
+['4.2.2','Argentina 1983–2005: diseño en democracia, tipoGráfica, privatizaciones.','Cartel político'],
+['4.2.3','Ricardo Blanco: Kogan, Magiclick, CAyC, el autor en el diseño industrial.','Ulm; Memphis'],
+['4.2.6','Paradigmas del diseño industrial hacia el siglo XXI.','Bauhaus; styling']
+];
+const Q=[
+['¿Cómo cambia la relación entre arte, artesanía e industria desde la Revolución Industrial hasta Ulm?',
+'Revolución Industrial en Inglaterra: fábrica, proletariado, el diseño se separa de la fabricación (1.2.3). Productos baratos y recargados.',
+'Ruskin y Morris (1.2.5) rechazan la máquina; Semper (1.2.4) propone aceptarla. Werkbund: Muthesius vs van de Velde (2.1.5). Behrens en AEG (2.1.4). Gropius: “volver al artesanado” (2.2.1) y luego “arte y técnica, una nueva unidad” (2.2.2). Maldonado en Ulm: el diseño no es arte (3.1.8).',
+'Es un recorrido de la artesanía contra la máquina a la artesanía al servicio de la máquina, hasta el diseño como método científico. La paradoja de Morris (diseño social que solo pagan los ricos) la resuelve la Bauhaus con la serie.',
+'Con Memphis y el diseñador estrella (4.1.4) el diseño vuelve a acercarse al arte de autor: el debate nunca se cierra (Distéfano, Blanco).'],
+['El ornamento: de signo de estatus a “delito” y de vuelta.',
+'Burguesía de la Belle Époque: ornamento = estatus (teórico 3); era victoriana, mezcla de estilos (1.2.6).',
+'Art Nouveau: ornamento integrado (1.3.3). Loos, “Ornamento y delito” (2.1.1) y “De un pobre hombre rico” (2.1.6). Funcionalismo y Bauhaus. Art Déco, último ornamentista (2.3.3). Styling: carcasas (2.3.2). Posmoderno: semantización (4.1.3), Memphis (4.1.4).',
+'El ornamento siempre expresa a una clase y a su economía: el poder burgués, el ahorro de trabajo (Loos), la venta (styling) y el signo de consumo (posmoderno).',
+'Lo que Loos llamaba delito vuelve como estrategia de mercado: el objeto entero se vuelve ornamento.'],
+['¿Qué papel juegan las crisis en los cambios del diseño?',
+'Elegí 3 o 4 crisis: la Primera Guerra, 1929, la Segunda Guerra, 1968, 1973 y 2001.',
+'Primera Guerra → Dadá, Bauhaus y Vkhutemas (2.2.5, 2.2.3). 1929 → styling y New Deal (2.3.1, 2.3.2). Segunda Guerra → Plan Marshall, bel design, Ulm (3.1.3, 3.1.8) y en Argentina la ISI (3.2.3). 1968 → antidiseño (3.1.2, 3.1.9). 1973 → posmoderno y ecodiseño. 2001 → Estado y lo público.',
+'Las crisis destruyen un modelo y el diseño ayuda a construir el siguiente: a veces como utopía social (Bauhaus) y a veces como motor de consumo (styling).',
+'Cerrá con Argentina: los golpes de 1955, 1966 y 1976 muestran que sin continuidad política el diseño no se desarrolla (3.2.2).'],
+['¿Quién define el gusto? Clases sociales y diseño.',
+'Renacimiento: burguesía mercantil y mecenazgo (1.1.1, 1.1.2). Revolución Francesa: burguesía en el poder.',
+'Belle Époque: el burgués elige qué es bello (teórico 3, 1.3.1). Morris: diseño social pero caro. Bauhaus: síntesis social, diseño para todos (2.2.2); Vkhutemas. Ford y la sociedad de masas. Modo de vida americano y Pop. Debord: consumidores pasivos (4.1.1). Svampa: sociedad excluyente (4.2.1).',
+'El gusto se mueve de una élite (corte, burguesía) a las masas, pero la masa no decide: decide el mercado y la imagen.',
+'Hoy el mercado está segmentado por clases: diseño para distintas demandas.'],
+['Diseño y propaganda política.',
+'Imprenta y Reforma; barroco al servicio de la Contrarreforma y del rey absoluto.',
+'Cartel de la Primera Guerra (2.3.6). ROSTA y constructivismo. Goebbels y la Volksempfänger. Los nazis cierran la Bauhaus y Stalin el Vkhutemas. Guerra Fría: el consumo como propaganda (3.1.1). Cuba (3.2.7). Grapus. Alfonsín y el Plan Austral (4.2.2).',
+'La imagen persuade más que el texto (Goebbels). El mismo lenguaje moderno sirve a ideologías opuestas.',
+'En democracia, el diseño construye identidad pública (Bicentenario, billetes).'],
+['¿Cómo surge el diseño en la Argentina y qué toma de Europa?',
+'Periferia agroexportadora (3.2.3); la crisis del 30 y la Segunda Guerra obligan a sustituir importaciones.',
+'Peronismo y desarrollismo (3.2.2); Di Tella (3.2.6); carreras de la UNLP y Cuyo inspiradas en Bauhaus y Ulm pero adaptadas (3.2.4, 3.2.5); Maldonado como puente; Fernández y Bonsiepe (3.2.1). Gráfica 1900–1950: reelaboración, no copia (2.3.5).',
+'El diseño argentino nace atado a la industria y cae con ella (1976, los 90). No es simple copia: es adaptación local.',
+'Democracia, neoliberalismo y 2001 (4.2.1, 4.2.2, 4.2.3): crece la comunicación visual y cae el diseño industrial.'],
+['Modernidad vs posmodernidad en el diseño.',
+'La modernidad: proyecto, razón y progreso desde el Renacimiento. Crisis en el 68 y el 73; fin de los grandes relatos.',
+'Moderno: Loos, Bauhaus, Ulm, Good Design (la forma sigue a la función). Posmoderno: 4.1.2 (el mercado como parámetro), 4.1.3, Memphis (4.1.4), Rashid (4.1.5), Debord (4.1.1). Paradigmas de 4.2.6.',
+'El diseño moderno quería cambiar la sociedad; el posmoderno acepta el mercado y el espectáculo. Lo moderno queda como un estilo más.',
+'Hoy conviven los dos proyectos (hibridación): soluciones racionalistas junto a otras caprichosas.'],
+['Tecnologías de reproducción y comunicación visual.',
+'Antes: copistas y xilografía.',
+'Gutenberg y los tipos móviles (1.1.3); calcografía (1.1.5); imprenta a vapor y litografía, el cartel de Chéret (1.3.4); fotografía (crisis del realismo); huecograbado, radio y cine (2.2.6); fotomontaje en la Bauhaus (2.2.4); TV y consumo; computadora, New Wave, Carson; simulacro.',
+'Cada técnica amplía el público y cambia el poder: de la élite letrada a las masas, y de las masas al espectáculo.',
+'Siglo XXI: desaparición del objeto, queda la imagen y la función (4.2.6).']
+];
+
+/* ---------- units: turn each h3 + list into an accordion ---------- */
+const units={};
+document.querySelectorAll('#unitsrc .unit').forEach(u=>{
+ const n=u.id.slice(1);
+ const title=u.querySelector('h2').textContent.replace(/^Unidad \d\.\s*/,'');
+ const lead=u.querySelector('.big').innerHTML;
+ const key=u.querySelector('.key').innerHTML.replace(/<strong>.*?<\/strong>\s*/,'').replace(/^./,c=>c.toUpperCase());
+ const acc=[...u.querySelectorAll('h3')].map(h=>`<details class="acc"><summary>${h.innerHTML}</summary><div>${h.nextElementSibling.outerHTML}</div></details>`).join('');
+ units[n]=`<div class="uhead"><span class="ubadge" style="background:${C[n]};${n==3?'color:#151515':''}">${n}</span><h2>${title}</h2></div>
+ <p class="lead" style="border-color:${C[n]}">${lead}</p>
+ <div class="bar"><button class="chip" data-open="1">Abrir todos los temas</button><button class="chip" data-open="0">Cerrar todos</button></div>
+ ${acc}
+ <button class="reveal" aria-expanded="false" data-rv>Tocá para ver la idea que une la unidad</button>
+ <div class="revealbody" hidden>${key}</div>
+ <div class="bar" style="margin-top:22px">${n>1?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#u${+n-1}">← Unidad ${+n-1}</a>`:''}${n<4?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#u${+n+1}">Unidad ${+n+1} →</a>`:''}</div>`;
+});
+const uv=document.getElementById('unitview');
+uv.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o){uv.querySelectorAll('details.acc').forEach(d=>d.open=o.dataset.open=='1');return}
+ const r=e.target.closest('[data-rv]');if(r){const b=r.nextElementSibling;const on=b.hidden;b.hidden=!on;r.setAttribute('aria-expanded',on);r.textContent=on?'La idea que une la unidad':'Tocá para ver la idea que une la unidad'}
+});
+
+/* ---------- filters helper ---------- */
+const mkFilter=(el,opts,cb)=>{el.innerHTML=opts.map(([v,l],i)=>`<button class="chip" data-v="${v}" aria-pressed="${i==0}">${l}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;el.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})};
+const OPTS=[['all','Todo'],['1','Unidad 1'],['2','Unidad 2'],['3','Unidad 3'],['4','Unidad 4'],['ar','Argentina']];
+
+/* ---------- timeline ---------- */
+const isAR=e=>e[3]===1||AR.has(e[0]);
+let tFilter='all',tList=[],tIdx=0;
+const ydet=document.getElementById('ydet'),years=document.getElementById('years');
+const showYear=i=>{tIdx=i;const e=tList[i];if(!e){ydet.innerHTML='<p>No hay años con ese filtro.</p>';return}
+ ydet.style.borderColor=C[e[1]];
+ ydet.innerHTML=`<span class="mut" style="font-size:14px;font-weight:600">${UN[e[1]]}${isAR(e)?' · Argentina':''} · ${i+1} de ${tList.length}</span><h3>${e[0]}</h3><p>${e[2]}</p><div class="ynav"><button data-y="-1" ${i==0?'disabled':''}>← Anterior</button><button data-y="1" ${i==tList.length-1?'disabled':''}>Siguiente →</button></div>`;
+ years.querySelectorAll('.yb').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));};
+const renderYears=()=>{tList=E.filter(e=>tFilter=='all'||(tFilter=='ar'?isAR(e):String(e[1])==tFilter));
+ let html='',last=0;
+ tList.forEach((e,i)=>{if(e[1]!=last){html+=(last?'</div>':'')+`<p class="era">${UN[e[1]]}</p><div class="years">`;last=e[1]}html+=`<button class="yb" data-i="${i}" style="border-color:${C[e[1]]}" aria-pressed="false">${e[0]}</button>`});
+ years.innerHTML=html+(last?'</div>':'');showYear(0)};
+years.addEventListener('click',e=>{const b=e.target.closest('.yb');if(b){showYear(+b.dataset.i);if(window.innerWidth<900)ydet.scrollIntoView({block:'nearest'})}});
+ydet.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)showYear(tIdx+ +b.dataset.y)});
+document.addEventListener('keydown',e=>{if(!document.getElementById('v-tiempo').classList.contains('on'))return;if(e.key=='ArrowRight'&&tIdx<tList.length-1)showYear(tIdx+1);if(e.key=='ArrowLeft'&&tIdx>0)showYear(tIdx-1)});
+mkFilter(document.getElementById('tf'),OPTS,v=>{tFilter=v;renderYears()});
+renderYears();
+
+/* ---------- people ---------- */
+let pFilter='all';
+const pgrid=document.getElementById('pgrid'),ps=document.getElementById('psearch');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const renderP=()=>{const q=norm(ps.value);const L=P.filter(p=>(pFilter=='all'||(pFilter=='ar'?p[5]===1:String(p[1])==pFilter))&&(!q||norm(p.join(' ')).includes(q)));
+ document.getElementById('pcount').textContent=L.length+(L.length==1?' persona':' personas');
+ pgrid.innerHTML=L.length?L.map(([n,u,w,q2,y])=>`<button class="card" aria-expanded="false" style="border-color:${C[u]}"><h3>${n}</h3><span class="wh">${w}</span><span class="hint">Tocá para ver más +</span><span class="more"><b>Qué hizo</b>${q2}<b>Por qué importa</b>${y}</span></button>`).join(''):'<p>No encontré a nadie con esa búsqueda.</p>'};
+pgrid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!='true')});
+ps.addEventListener('input',renderP);
+mkFilter(document.getElementById('pf'),OPTS.map(o=>o[0]=='ar'?['ar','Argentinos']:o),v=>{pFilter=v;renderP()});
+renderP();
+
+/* ---------- axes ---------- */
+document.getElementById('axes').innerHTML=A.map(([t,d,s])=>`<details class="acc"><summary>${t}</summary><div><p>${d}</p><div class="chain">${s.map(([u,x])=>`<div class="st" style="--c:${C[u]}"><span>${x}<small>${UN[u]}</small></span></div>`).join('')}</div></div></details>`).join('');
+
+/* ---------- texts ---------- */
+const tlist=document.getElementById('tlist'),ts=document.getElementById('tsearch');
+const renderT=()=>{const q=norm(ts.value);let html='',cur='';
+ T.forEach(r=>{if(r.length==1){cur=r[0];return}
+  if(q&&!norm(r.join(' ')+cur).includes(q))return;
+  const i=r[1].indexOf(':');const head=i>0&&i<70?r[1].slice(0,i):r[1].split(' ').slice(0,6).join(' ')+'…';const body=i>0&&i<70?r[1].slice(i+1):r[1];
+  const u=cur.slice(-1);
+  if(!html.includes(`data-u="${u}"`))html+=`<p class="era" data-u="${u}" style="color:${C[u]}">${cur}</p>`;
+  html+=`<details class="acc"><summary><span style="flex:none;min-width:4.6em;color:var(--mut);font-size:16px">${r[0]}</span><span>${head}</span></summary><div><p>${body.trim()}</p><p><b>Cruzalo con:</b> ${r[2]}</p></div></details>`});
+ tlist.innerHTML=html||'<p>No hay textos con esa búsqueda.</p>'};
+ts.addEventListener('input',renderT);renderT();
+
+/* ---------- questions ---------- */
+const STEPS=['Contexto para abrir','Textos y ejemplos','La relación que suma','Para cerrar'];
+const qlist=document.getElementById('qlist');
+let known={};try{known=JSON.parse(localStorage.getItem('panorama-known')||'{}')}catch(e){}
+const saveK=()=>{try{localStorage.setItem('panorama-known',JSON.stringify(known))}catch(e){}};
+const renderQ=()=>{qlist.innerHTML=Q.map((q,i)=>`<div class="qcard" data-q="${i}" data-n="0"><h3>${i+1}. ${q[0]}</h3><div class="steps"></div><div class="qbtns"><button class="pri" data-next>Ver pista: ${STEPS[0]}</button><button data-k>${known[i]?'✓ La sé':'Marcar que la sé'}</button></div></div>`).join('')};
+const setStep=(card,n)=>{const q=Q[card.dataset.q];card.dataset.n=n;
+ card.querySelector('.steps').innerHTML=STEPS.slice(0,n).map((s,j)=>`<div class="step"><b>${s}</b>${q[j+1]}</div>`).join('');
+ const b=card.querySelector('[data-next]');b.hidden=n>=4;if(n<4)b.textContent='Ver pista: '+STEPS[n]};
+qlist.addEventListener('click',e=>{const card=e.target.closest('.qcard');if(!card)return;
+ if(e.target.closest('[data-next]'))setStep(card,+card.dataset.n+1);
+ const k=e.target.closest('[data-k]');if(k){const i=card.dataset.q;known[i]=!known[i];saveK();k.textContent=known[i]?'✓ La sé':'Marcar que la sé'}});
+document.getElementById('qall').addEventListener('click',()=>qlist.querySelectorAll('.qcard').forEach(c=>setStep(c,4)));
+document.getElementById('qnone').addEventListener('click',()=>qlist.querySelectorAll('.qcard').forEach(c=>setStep(c,0)));
+renderQ();
+
+/* ---------- router ---------- */
+const route=()=>{let h=location.hash.slice(1)||'inicio';
+ const um=h.match(/^u([1-4])$/);
+ const id=um?'unit':(['inicio','tiempo','personas','ejes','textos','preguntas','consejos'].includes(h)?h:'inicio');
+ if(um)uv.innerHTML=units[um[1]];
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+id));
+ document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')=='#'+(um?h:id);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+ window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
